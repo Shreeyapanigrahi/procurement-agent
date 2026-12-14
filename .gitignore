@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Virtual environment
+.venv/
+
+# Secrets (never commit these)
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Generated sample data (rebuild with: python data/generate.py)
+data/output/
+
+# Test and tool caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Local Claude Code settings (machine-specific)
+.claude/settings.local.json
