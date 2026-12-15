@@ -1,5 +1,7 @@
 # Demo video script (3 minutes)
 
+**Recorded video:** https://drive.google.com/file/d/1oheyfuAHoa4XbK5HfsC_qsiizIIUbvrW/view?usp=drive_link
+
 Structure from `docs/SPEC.md` section 13: problem (30 s), live demo of questions 2 to 5
 (2 min), evaluation results (30 s). Expected answers come from `docs/PROGRESS.md`
 (Steps 2, 5 and 6), so you can check each one while recording.

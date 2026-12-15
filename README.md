@@ -4,8 +4,9 @@ An AI agent that helps business (B2B) buyers find suppliers, compare prices and 
 purchase orders. It combines a Neo4j knowledge graph, supplier policy documents (vector
 search) and calculation tools, built with Google ADK on the Gemini API free tier.
 
-**Live demo:** https://procurement-agent-app.streamlit.app
-**Code:** https://github.com/Shreeyapanigrahi/procurement-agent
+- **Live demo:** https://procurement-agent-app.streamlit.app
+- **Demo video (3 min):** https://drive.google.com/file/d/1oheyfuAHoa4XbK5HfsC_qsiizIIUbvrW/view?usp=drive_link
+- **Code:** https://github.com/Shreeyapanigrahi/procurement-agent
 
 > **Sample data, not real companies.** Every supplier, product, price, rating,
 > certification holding and policy document in this project is invented by
