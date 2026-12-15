@@ -1,0 +1,453 @@
+{
+  "case_id": "x5_fastest_vests_bengaluru",
+  "run": "run1",
+  "outcome": "answered",
+  "kind": "answer",
+  "error": null,
+  "model_requests": 4,
+  "embedding_requests": 1,
+  "at": "2026-12-15T17:47:26+00:00",
+  "frozen_sha256": "5777b13450fbbf29731d1e4e0cb25062182ef39e4573881429c9996608ff3dd0",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "question": "Which supplier delivers high-visibility vests to Bengaluru fastest? Give its restocking fee and the cost of 1,000 vests with the saving against list price.",
+  "answer": "The supplier that delivers high-visibility vests to Bengaluru fastest is **Haldenby Protective**, with a lead time of 3 days (compared to Ironvale Safety's 4 days). \n\nHere are the details for Haldenby Protective:\n* **Restocking fee:** No restocking fee applies to undamaged returns.\n* **Cost of 1,000 vests:** ₹114,520 (at a unit price of ₹114.52).\n* **Saving against list price:** ₹15,620 (list price total for 1,000 vests is ₹130,140).\n\nSources: Haldenby Protective, Ironvale Safety, haldenby_protective_policy.txt, ironvale_safety_policy.txt, and facts from the supplier graph.",
+  "sources_line": "Haldenby Protective, Ironvale Safety, haldenby_protective_policy.txt, ironvale_safety_policy.txt, and facts from the supplier graph.",
+  "tool_calls": [
+    {
+      "name": "find_suppliers",
+      "args": {
+        "product_keyword": "high-visibility vest",
+        "delivers_to_city": "Bengaluru"
+      },
+      "result": {
+        "currency": "INR",
+        "price_basis": "list price (no quantity given)",
+        "total_matches": 2,
+        "truncated": false,
+        "matching_suppliers": [
+          "Haldenby Protective",
+          "Ironvale Safety"
+        ],
+        "suppliers": [
+          {
+            "supplier": "Haldenby Protective",
+            "rating": 4.9,
+            "sku": "SAF-008",
+            "product": "High-Visibility Vest",
+            "category": "Safety Gear",
+            "list_price": 130.14,
+            "price_tiers": [
+              {
+                "min_qty": 1000,
+                "unit_price": 114.52
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 104.11
+              }
+            ],
+            "unit_price": 130.14,
+            "min_order_qty": 200,
+            "lead_days": 3
+          },
+          {
+            "supplier": "Ironvale Safety",
+            "rating": 4.7,
+            "sku": "SAF-005",
+            "product": "High-Visibility Vest",
+            "category": "Safety Gear",
+            "list_price": 150.36,
+            "price_tiers": [
+              {
+                "min_qty": 1000,
+                "unit_price": 132.32
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 120.29
+              }
+            ],
+            "unit_price": 150.36,
+            "min_order_qty": 50,
+            "lead_days": 4
+          }
+        ],
+        "source": "graph: Supplier, Product, Category, City, Certification, PriceTier"
+      }
+    },
+    {
+      "name": "search_documents",
+      "args": {
+        "question": "restoking fee return policy",
+        "supplier_names": [
+          "Haldenby Protective",
+          "Ironvale Safety"
+        ]
+      },
+      "result": {
+        "chunks": [
+          {
+            "supplier": "Ironvale Safety",
+            "source": "ironvale_safety_policy.txt",
+            "text": "Returns\nIronvale Safety accepts returns within 10 days of delivery if the goods are unused and in their original packaging. A restocking fee of 10% of the item value applies to undamaged returns. Defective or damaged goods are replaced or refunded in full at no charge.\n\nWarranty\nIronvale Safety gives a 18-month warranty on all its products. The warranty covers manufacturing defects from the date of delivery, and covered items are repaired or replaced free of charge.",
+            "score": 0.826
+          },
+          {
+            "supplier": "Haldenby Protective",
+            "source": "haldenby_protective_policy.txt",
+            "text": "Returns\nHaldenby Protective accepts returns within 7 days of delivery if the goods are unused and in their original packaging. No restocking fee applies to undamaged returns. Defective or damaged goods are replaced or refunded in full at no charge.\n\nWarranty\nHaldenby Protective gives a 18-month warranty on all its products. The warranty covers manufacturing defects from the date of delivery, and covered items are repaired or replaced free of charge.",
+            "score": 0.815
+          },
+          {
+            "supplier": "Ironvale Safety",
+            "source": "ironvale_safety_policy.txt",
+            "text": "Minimum order\nIronvale Safety has a minimum order quantity of 50 units per product. Orders for fewer than 50 units of a product are not accepted.\n\nDelivery lead time\nIronvale Safety delivers to 4 cities. Standard delivery lead times are: Mumbai 1 day; Bengaluru 4 days; Hyderabad 7 days; Delhi 8 days.",
+            "score": 0.805
+          },
+          {
+            "supplier": "Haldenby Protective",
+            "source": "haldenby_protective_policy.txt",
+            "text": "Minimum order\nHaldenby Protective has a minimum order quantity of 200 units per product. Orders for fewer than 200 units of a product are not accepted.\n\nDelivery lead time\nHaldenby Protective delivers to 3 cities. Standard delivery lead times are: Hyderabad 1 day; Bengaluru 3 days; Chennai 6 days.",
+            "score": 0.803
+          }
+        ],
+        "searched": [
+          "Haldenby Protective",
+          "Ironvale Safety"
+        ]
+      }
+    },
+    {
+      "name": "calculate_bulk_price",
+      "args": {
+        "quantity": 1000,
+        "sku": "SAF-008"
+      },
+      "result": {
+        "sku": "SAF-008",
+        "product": "High-Visibility Vest",
+        "supplier": "Haldenby Protective",
+        "quantity": 1000,
+        "currency": "INR",
+        "list_price": 130.14,
+        "tier_applied_from_qty": 1000,
+        "unit_price": 114.52,
+        "total": 114520.0,
+        "total_at_list_price": 130140.0,
+        "saving_vs_list_price": 15620.0,
+        "min_order_qty": 200,
+        "price_tiers": [
+          {
+            "min_qty": 1000,
+            "unit_price": 114.52
+          },
+          {
+            "min_qty": 5000,
+            "unit_price": 104.11
+          }
+        ],
+        "source": "graph: Product and PriceTier nodes"
+      }
+    }
+  ],
+  "wall_seconds": 20.62,
+  "throttle_wait_seconds": 2.6,
+  "answer_seconds": 18.02,
+  "invocation": {
+    "invocationId": "e-ccb11cdb-f1cd-452f-bddf-c3ebe6f7a3c5",
+    "userContent": {
+      "parts": [
+        {
+          "text": "Which supplier delivers high-visibility vests to Bengaluru fastest? Give its restocking fee and the cost of 1,000 vests with the saving against list price."
+        }
+      ],
+      "role": "user"
+    },
+    "finalResponse": {
+      "parts": [
+        {
+          "text": "The supplier"
+        },
+        {
+          "text": " that delivers high-visibility vests to Bengaluru fastest is **Haldenby Protective**, with a lead time of 3 days (compared to Ironvale Safety's 4 days). \n\nHere are the details for Haldenby Protective:\n* **Restocking fee:** No restocking fee applies to undamaged returns.\n* **Cost of 1,000 vests:** ₹114,520 (at a unit price of ₹114.52).\n* **Saving against list price:** ₹15,620 (list price total for 1,000 vests is ₹130,140).\n\nSources: Haldenby Protective, Ironvale Safety, haldenby_protective_policy.txt, ironvale_safety_policy.txt, and facts from the supplier graph.",
+          "thoughtSignature": "EqQBCqEBAVjVB3u6orzAC0Y_X0xkOO5WUalEBYm82UuHRPTpbZ49_rsmaQNhMkzc1WiVykBSrVeNEgUJixGcvFK79OT9kcokw3vMsDydB3M2KEUp9pcWvPSy3-f4sflIw277eGDetbQtweloi2rooSKPjsUFz3ueNfbdKCNYgKWcvPx9IWxe9-gsYWPcla6NBB7US9v1Lp6Yj7RMWPfT3y1zGcS9szA="
+        }
+      ],
+      "role": "model"
+    },
+    "intermediateData": {
+      "invocationEvents": [
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "call_8768732443702702429",
+                  "args": {
+                    "product_keyword": "high-visibility vest",
+                    "delivers_to_city": "Bengaluru"
+                  },
+                  "name": "find_suppliers"
+                },
+                "thoughtSignature": "EqQBCqEBAVjVB3sYqJWYTZxo4DAyyAH_S7TzgKDBXLAB_a6X1K7Sa4cgORUailGwYILnWBOagBCjsSVU4bdFdxlDLIVYQV_dmO6WebIddASNfPMenbCEBIVkW_2oltpxLHsFp0W0s1E3k9UUUxn3ZVjo0IRjPL_PI4J-roNO5gal4x-cHAuRBRdwICXsgC4sngqyvqCz7MqQCDuEfnFk4cniucY0BwI="
+              }
+            ],
+            "role": "model"
+          },
+          "usageMetadata": {
+            "candidatesTokenCount": 33,
+            "promptTokenCount": 2973,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 2973
+              }
+            ],
+            "totalTokenCount": 3006,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        },
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionResponse": {
+                  "id": "call_8768732443702702429",
+                  "name": "find_suppliers",
+                  "response": {
+                    "currency": "INR",
+                    "price_basis": "list price (no quantity given)",
+                    "total_matches": 2,
+                    "truncated": false,
+                    "matching_suppliers": [
+                      "Haldenby Protective",
+                      "Ironvale Safety"
+                    ],
+                    "suppliers": [
+                      {
+                        "supplier": "Haldenby Protective",
+                        "rating": 4.9,
+                        "sku": "SAF-008",
+                        "product": "High-Visibility Vest",
+                        "category": "Safety Gear",
+                        "list_price": 130.14,
+                        "price_tiers": [
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 114.52
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 104.11
+                          }
+                        ],
+                        "unit_price": 130.14,
+                        "min_order_qty": 200,
+                        "lead_days": 3
+                      },
+                      {
+                        "supplier": "Ironvale Safety",
+                        "rating": 4.7,
+                        "sku": "SAF-005",
+                        "product": "High-Visibility Vest",
+                        "category": "Safety Gear",
+                        "list_price": 150.36,
+                        "price_tiers": [
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 132.32
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 120.29
+                          }
+                        ],
+                        "unit_price": 150.36,
+                        "min_order_qty": 50,
+                        "lead_days": 4
+                      }
+                    ],
+                    "source": "graph: Supplier, Product, Category, City, Certification, PriceTier"
+                  }
+                }
+              }
+            ],
+            "role": "user"
+          }
+        },
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "call_6113028042704263728",
+                  "args": {
+                    "question": "restoking fee return policy",
+                    "supplier_names": [
+                      "Haldenby Protective",
+                      "Ironvale Safety"
+                    ]
+                  },
+                  "name": "search_documents"
+                },
+                "thoughtSignature": "EqQBCqEBAVjVB3tMr7bPxsyOwRFE2cL1Xjr_8mV_HnRavF_RziT0RLcGpvYmSnnainOHNVI9tTyGMFTtOeuDXDj6AVPNdwXi8FHhR11dYY-DU24W1gdAJPdx2hPuWwMWw-PHIodCKzdASCXcM58soeAWQOwALz82eePvl5GlcOFv2bxdC754n8ciW3Q7SIVFXSEZScMO1xAqxZJ_sGPrre5Z66xBE3Y="
+              }
+            ],
+            "role": "model"
+          },
+          "usageMetadata": {
+            "candidatesTokenCount": 37,
+            "promptTokenCount": 3329,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 3329
+              }
+            ],
+            "totalTokenCount": 3366,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        },
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionResponse": {
+                  "id": "call_6113028042704263728",
+                  "name": "search_documents",
+                  "response": {
+                    "chunks": [
+                      {
+                        "supplier": "Ironvale Safety",
+                        "source": "ironvale_safety_policy.txt",
+                        "text": "Returns\nIronvale Safety accepts returns within 10 days of delivery if the goods are unused and in their original packaging. A restocking fee of 10% of the item value applies to undamaged returns. Defective or damaged goods are replaced or refunded in full at no charge.\n\nWarranty\nIronvale Safety gives a 18-month warranty on all its products. The warranty covers manufacturing defects from the date of delivery, and covered items are repaired or replaced free of charge.",
+                        "score": 0.826
+                      },
+                      {
+                        "supplier": "Haldenby Protective",
+                        "source": "haldenby_protective_policy.txt",
+                        "text": "Returns\nHaldenby Protective accepts returns within 7 days of delivery if the goods are unused and in their original packaging. No restocking fee applies to undamaged returns. Defective or damaged goods are replaced or refunded in full at no charge.\n\nWarranty\nHaldenby Protective gives a 18-month warranty on all its products. The warranty covers manufacturing defects from the date of delivery, and covered items are repaired or replaced free of charge.",
+                        "score": 0.815
+                      },
+                      {
+                        "supplier": "Ironvale Safety",
+                        "source": "ironvale_safety_policy.txt",
+                        "text": "Minimum order\nIronvale Safety has a minimum order quantity of 50 units per product. Orders for fewer than 50 units of a product are not accepted.\n\nDelivery lead time\nIronvale Safety delivers to 4 cities. Standard delivery lead times are: Mumbai 1 day; Bengaluru 4 days; Hyderabad 7 days; Delhi 8 days.",
+                        "score": 0.805
+                      },
+                      {
+                        "supplier": "Haldenby Protective",
+                        "source": "haldenby_protective_policy.txt",
+                        "text": "Minimum order\nHaldenby Protective has a minimum order quantity of 200 units per product. Orders for fewer than 200 units of a product are not accepted.\n\nDelivery lead time\nHaldenby Protective delivers to 3 cities. Standard delivery lead times are: Hyderabad 1 day; Bengaluru 3 days; Chennai 6 days.",
+                        "score": 0.803
+                      }
+                    ],
+                    "searched": [
+                      "Haldenby Protective",
+                      "Ironvale Safety"
+                    ]
+                  }
+                }
+              }
+            ],
+            "role": "user"
+          }
+        },
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "call_11858904406817149328",
+                  "args": {
+                    "quantity": 1000,
+                    "sku": "SAF-008"
+                  },
+                  "name": "calculate_bulk_price"
+                },
+                "thoughtSignature": "EqQBCqEBAVjVB3uB974UwxwsJQKtz7h8lUPA6HG4h8cZREvSG84jDfwQXlsNf2M1YV4wiaDiJ5DZPd1Hlr5_Ojv-cuQcULRtySeV5nOL8jHoxzEEQPi9CZ41LAaOOexWQahMR6t3X10YcszzhGzMpqOYd_aOz2mypFtyfhgutB7C4B69aKjtMs1Q8DKaMy1jN02C_HwfktWjLzl2wnuTEHUfNwEe5PM="
+              }
+            ],
+            "role": "model"
+          },
+          "usageMetadata": {
+            "candidatesTokenCount": 29,
+            "promptTokenCount": 3868,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 3868
+              }
+            ],
+            "totalTokenCount": 3897,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        },
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionResponse": {
+                  "id": "call_11858904406817149328",
+                  "name": "calculate_bulk_price",
+                  "response": {
+                    "sku": "SAF-008",
+                    "product": "High-Visibility Vest",
+                    "supplier": "Haldenby Protective",
+                    "quantity": 1000,
+                    "currency": "INR",
+                    "list_price": 130.14,
+                    "tier_applied_from_qty": 1000,
+                    "unit_price": 114.52,
+                    "total": 114520.0,
+                    "total_at_list_price": 130140.0,
+                    "saving_vs_list_price": 15620.0,
+                    "min_order_qty": 200,
+                    "price_tiers": [
+                      {
+                        "min_qty": 1000,
+                        "unit_price": 114.52
+                      },
+                      {
+                        "min_qty": 5000,
+                        "unit_price": 104.11
+                      }
+                    ],
+                    "source": "graph: Product and PriceTier nodes"
+                  }
+                }
+              }
+            ],
+            "role": "user"
+          }
+        },
+        {
+          "author": "procurement_agent",
+          "usageMetadata": {
+            "candidatesTokenCount": 175,
+            "promptTokenCount": 4088,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 4088
+              }
+            ],
+            "totalTokenCount": 4263,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "creationTimestamp": 1797356846.1093206
+  }
+}

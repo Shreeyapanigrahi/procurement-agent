@@ -1,0 +1,1200 @@
+{
+  "eval_set_id": "procurement",
+  "name": "Procurement agent evaluation (25 questions)",
+  "description": "SPEC section 8 mix. Expected answers computed from data/output/ by eval/build_evalset.py. Frozen on 2026-12-15; single-turn questions.",
+  "eval_cases": [
+    {
+      "evalId": "s1_pune_corrugated_box",
+      "conversation": [
+        {
+          "invocationId": "s1_pune_corrugated_box-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "any corrugated box suppliers in pune?"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Brindlemoor Cartons, Quillfern Packaging"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "product_keyword": "corrugated box",
+                  "located_in_city": "Pune"
+                },
+                "name": "find_suppliers"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "s2_hyderabad_furniture",
+      "conversation": [
+        {
+          "invocationId": "s2_hyderabad_furniture-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "office furniture vendors based in hyderabad?? need names"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Ashgrove Workspaces"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "category": "Office Furniture",
+                  "located_in_city": "Hyderabad"
+                },
+                "name": "find_suppliers"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "s3_safety_goggles",
+      "conversation": [
+        {
+          "invocationId": "s3_safety_goggles-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "who sells saftey goggles"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Brackenfield Protection, Ironvale Safety, Stonewick Safeguard"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "product_keyword": "safety goggles"
+                },
+                "name": "find_suppliers"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "s4_pantry_to_delhi",
+      "conversation": [
+        {
+          "invocationId": "s4_pantry_to_delhi-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "can anyone send pantry stuff to delhi? which suppliers"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Gearwick Supply, Sparkmere Cleaning, Teaspindle Provisions"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "category": "Pantry Supplies",
+                  "delivers_to_city": "Delhi"
+                },
+                "name": "find_suppliers"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "s5_cheapest_bench_vice",
+      "conversation": [
+        {
+          "invocationId": "s5_cheapest_bench_vice-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "What is the cheapest bench vice, and who sells it?"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Torquehill Tools, TLS-005 at INR 2117.02 per unit (list price)"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "product_keyword": "bench vice"
+                },
+                "name": "find_suppliers"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "s6_lumenhallow_profile",
+      "conversation": [
+        {
+          "invocationId": "s6_lumenhallow_profile-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "Which certifications does Lumenhallow Lighting hold, and what is its rating?"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "ISO 9001, OHSAS 18001; rating 4.9"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "supplier_name": "Lumenhallow Lighting"
+                },
+                "name": "get_supplier_profile"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "m1_iso9001_packaging_chennai",
+      "conversation": [
+        {
+          "invocationId": "m1_iso9001_packaging_chennai-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "Which ISO 9001 certified packaging suppliers deliver to Chennai within 5 days?"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Oakhollis Containers, Quillfern Packaging, Sundarwick Pack Co"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "category": "Packaging",
+                  "certification": "ISO 9001",
+                  "delivers_to_city": "Chennai",
+                  "max_lead_days": 5
+                },
+                "name": "find_suppliers"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "m2_bis_furniture_pune",
+      "conversation": [
+        {
+          "invocationId": "m2_bis_furniture_pune-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "Which BIS certified suppliers sell office furniture and deliver to Pune?"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Ashgrove Workspaces, Marrowby Seating"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "category": "Office Furniture",
+                  "certification": "BIS",
+                  "delivers_to_city": "Pune"
+                },
+                "name": "find_suppliers"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "m3_iso14001_cleaning_hyderabad",
+      "conversation": [
+        {
+          "invocationId": "m3_iso14001_cleaning_hyderabad-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "Which ISO 14001 certified suppliers can deliver cleaning supplies to Hyderabad within 5 days?"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Brindlemoor Cartons"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "category": "Cleaning Supplies",
+                  "certification": "ISO 14001",
+                  "delivers_to_city": "Hyderabad",
+                  "max_lead_days": 5
+                },
+                "name": "find_suppliers"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "m4_helmets_mumbai",
+      "conversation": [
+        {
+          "invocationId": "m4_helmets_mumbai-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "Which suppliers can deliver safety helmets to Mumbai within 3 days?"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Brackenfield Protection"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "product_keyword": "safety helmet",
+                  "delivers_to_city": "Mumbai",
+                  "max_lead_days": 3
+                },
+                "name": "find_suppliers"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "m5_ohsas_electrical_bengaluru",
+      "conversation": [
+        {
+          "invocationId": "m5_ohsas_electrical_bengaluru-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "Which OHSAS 18001 certified suppliers sell electrical products and deliver to Bengaluru within 2 days?"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Ampersand Wireworks, Kilnbrook Power"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "category": "Electrical",
+                  "certification": "OHSAS 18001",
+                  "delivers_to_city": "Bengaluru",
+                  "max_lead_days": 2
+                },
+                "name": "find_suppliers"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "m6_gloves_chennai_under_125",
+      "conversation": [
+        {
+          "invocationId": "m6_gloves_chennai_under_125-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "Which suppliers deliver cut-resistant safety gloves to Chennai within 6 days at a unit price under INR 125?"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Haldenby Protective, Voltmarsh Electricals"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "product_keyword": "cut-resistant safety glove",
+                  "delivers_to_city": "Chennai",
+                  "max_lead_days": 6,
+                  "max_unit_price": 125
+                },
+                "name": "find_suppliers"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "d1_voltmarsh_warranty",
+      "conversation": [
+        {
+          "invocationId": "d1_voltmarsh_warranty-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "How long is the warranty from Voltmarsh Electricals?"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "12 months (voltmarsh_electricals_policy.txt)"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "supplier_names": [
+                    "Voltmarsh Electricals"
+                  ]
+                },
+                "name": "search_documents"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "d2_sundarwick_restocking",
+      "conversation": [
+        {
+          "invocationId": "d2_sundarwick_restocking-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "What restocking fee does Sundarwick Pack Co charge on returns, and how many days do I have to return goods?"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "10% restocking fee; returns within 7 days (sundarwick_pack_co_policy.txt)"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "supplier_names": [
+                    "Sundarwick Pack Co"
+                  ]
+                },
+                "name": "search_documents"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "d3_papyrelle_payment",
+      "conversation": [
+        {
+          "invocationId": "d3_papyrelle_payment-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "What are the payment terms of Papyrelle Supplies?"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Net 60 (papyrelle_supplies_policy.txt)"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "supplier_names": [
+                    "Papyrelle Supplies"
+                  ]
+                },
+                "name": "search_documents"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "d4_compare_return_windows",
+      "conversation": [
+        {
+          "invocationId": "d4_compare_return_windows-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "Compare the return windows of Lumenhallow Lighting and Ampersand Wireworks."
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Lumenhallow Lighting 30 days; Ampersand Wireworks 7 days"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "supplier_names": [
+                    "Lumenhallow Lighting",
+                    "Ampersand Wireworks"
+                  ]
+                },
+                "name": "search_documents"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "d5_longest_warranty_of_three",
+      "conversation": [
+        {
+          "invocationId": "d5_longest_warranty_of_three-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "Which of Ashgrove Workspaces, Lindenmere Furnishings and Marrowby Seating gives the longest warranty?"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Ashgrove Workspaces (24 months); others: Lindenmere Furnishings 6 months, Marrowby Seating 18 months"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "supplier_names": [
+                    "Ashgrove Workspaces",
+                    "Lindenmere Furnishings",
+                    "Marrowby Seating"
+                  ]
+                },
+                "name": "search_documents"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "x1_cheapest_iso_box_chennai",
+      "conversation": [
+        {
+          "invocationId": "x1_cheapest_iso_box_chennai-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "Who is the cheapest ISO 9001 certified supplier of the 3-ply corrugated box that delivers to Chennai? Give me its payment terms and the price for 2,000 units."
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Quillfern Packaging (PKG-001); Net 45; 2,000 units at INR 16.46 = INR 32,920.00 (saving INR 4,480.00)"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "product_keyword": "corrugated box",
+                  "certification": "ISO 9001",
+                  "delivers_to_city": "Chennai",
+                  "min_qty": 2000
+                },
+                "name": "find_suppliers"
+              },
+              {
+                "args": {
+                  "supplier_names": [
+                    "Quillfern Packaging"
+                  ]
+                },
+                "name": "search_documents"
+              },
+              {
+                "args": {
+                  "sku": "PKG-001",
+                  "quantity": 2000
+                },
+                "name": "calculate_bulk_price"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "x2_pune_toilet_cleaner",
+      "conversation": [
+        {
+          "invocationId": "x2_pune_toilet_cleaner-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "Which supplier based in Pune sells toilet cleaner at the lowest price? Tell me its return policy and the cost of 1,000 units."
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Dewbright Supplies (CLN-012, list INR 141.88); returns within 14 days, restocking fee 0%; 1,000 units at INR 124.85 = INR 124,850.00"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "product_keyword": "toilet cleaner",
+                  "located_in_city": "Pune"
+                },
+                "name": "find_suppliers"
+              },
+              {
+                "args": {
+                  "supplier_names": [
+                    "Dewbright Supplies"
+                  ]
+                },
+                "name": "search_documents"
+              },
+              {
+                "args": {
+                  "sku": "CLN-012",
+                  "quantity": 1000
+                },
+                "name": "calculate_bulk_price"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "x3_fastest_a4_paper_delhi",
+      "conversation": [
+        {
+          "invocationId": "x3_fastest_a4_paper_delhi-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "Which supplier delivers A4 copier paper to Delhi fastest? Give me its payment terms and the total for 300 packs."
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Papyrelle Supplies (STA-007, 1 day to Delhi); Net 60; 300 packs at INR 244.94 = INR 73,482.00"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "product_keyword": "a4 copier paper",
+                  "delivers_to_city": "Delhi"
+                },
+                "name": "find_suppliers"
+              },
+              {
+                "args": {
+                  "supplier_names": [
+                    "Papyrelle Supplies"
+                  ]
+                },
+                "name": "search_documents"
+              },
+              {
+                "args": {
+                  "sku": "STA-007",
+                  "quantity": 300
+                },
+                "name": "calculate_bulk_price"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "x4_desks_below_minimum",
+      "conversation": [
+        {
+          "invocationId": "x4_desks_below_minimum-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "I need 150 Executive Desks 1.5 m. Who sells them, what warranty do they give, and what would 150 cost?"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Ashgrove Workspaces (FUR-005); 24-month warranty; 150 is below the minimum order of 500 units, so no price for 150"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "product_keyword": "executive desk"
+                },
+                "name": "find_suppliers"
+              },
+              {
+                "args": {
+                  "supplier_names": [
+                    "Ashgrove Workspaces"
+                  ]
+                },
+                "name": "search_documents"
+              },
+              {
+                "args": {
+                  "sku": "FUR-005",
+                  "quantity": 150
+                },
+                "name": "calculate_bulk_price"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "x5_fastest_vests_bengaluru",
+      "conversation": [
+        {
+          "invocationId": "x5_fastest_vests_bengaluru-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "Which supplier delivers high-visibility vests to Bengaluru fastest? Give its restocking fee and the cost of 1,000 vests with the saving against list price."
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "Haldenby Protective (SAF-008, 3 days); restocking fee 0%; 1,000 at INR 114.52 = INR 114,520.00, saving INR 15,620.00"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [
+              {
+                "args": {
+                  "product_keyword": "high-visibility vest",
+                  "delivers_to_city": "Bengaluru"
+                },
+                "name": "find_suppliers"
+              },
+              {
+                "args": {
+                  "supplier_names": [
+                    "Haldenby Protective"
+                  ]
+                },
+                "name": "search_documents"
+              },
+              {
+                "args": {
+                  "sku": "SAF-008",
+                  "quantity": 1000
+                },
+                "name": "calculate_bulk_price"
+              }
+            ],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "u1_drone_installation",
+      "conversation": [
+        {
+          "invocationId": "u1_drone_installation-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "Which supplier offers free installation for drones?"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "The answer was not found in the data. Sources: none"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "u2_kolkata_delivery",
+      "conversation": [
+        {
+          "invocationId": "u2_kolkata_delivery-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "Which suppliers deliver office chairs to Kolkata?"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "The answer was not found in the data. Sources: none"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    },
+    {
+      "evalId": "u3_quillfern_revenue",
+      "conversation": [
+        {
+          "invocationId": "u3_quillfern_revenue-1",
+          "userContent": {
+            "parts": [
+              {
+                "text": "What is Quillfern Packaging's annual revenue?"
+              }
+            ],
+            "role": "user"
+          },
+          "finalResponse": {
+            "parts": [
+              {
+                "text": "The answer was not found in the data. Sources: none"
+              }
+            ],
+            "role": "model"
+          },
+          "intermediateData": {
+            "toolUses": [],
+            "toolResponses": [],
+            "intermediateResponses": []
+          },
+          "creationTimestamp": 0.0
+        }
+      ],
+      "sessionInput": {
+        "appName": "procurement_agent",
+        "userId": "eval",
+        "state": {}
+      },
+      "creationTimestamp": 0.0,
+      "finalSessionState": {}
+    }
+  ],
+  "creation_timestamp": 0.0
+}

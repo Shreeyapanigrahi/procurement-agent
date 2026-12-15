@@ -1,0 +1,847 @@
+{
+  "frozen_on": "2026-12-15",
+  "note": "Computed from data/output/ by eval/build_evalset.py. Do not edit by hand.",
+  "all_suppliers": [
+    "Ampersand Wireworks",
+    "Anvilmoor Industrial",
+    "Ashgrove Workspaces",
+    "Brackenfield Protection",
+    "Brewhallow Pantry",
+    "Brindlemoor Cartons",
+    "Corvane Office Goods",
+    "Crumbleigh Catering",
+    "Dewbright Supplies",
+    "Fennimore Desks",
+    "Gearwick Supply",
+    "Haldenby Protective",
+    "Inkwhistle Stationers",
+    "Ironvale Safety",
+    "Kilnbrook Power",
+    "Lindenmere Furnishings",
+    "Lumenhallow Lighting",
+    "Marrowby Seating",
+    "Oakhollis Containers",
+    "Papyrelle Supplies",
+    "Pelagrove Packaging",
+    "Quillfern Packaging",
+    "Sparkmere Cleaning",
+    "Stonewick Safeguard",
+    "Sundarwick Pack Co",
+    "Tavlora Boxworks",
+    "Teaspindle Provisions",
+    "Tidewell Hygiene",
+    "Torquehill Tools",
+    "Voltmarsh Electricals"
+  ],
+  "cases": {
+    "s1_pune_corrugated_box": {
+      "type": "simple_graph",
+      "question": "any corrugated box suppliers in pune?",
+      "expected_answer": "Brindlemoor Cartons, Quillfern Packaging",
+      "facts": [
+        {
+          "text": "Brindlemoor Cartons"
+        },
+        {
+          "text": "Quillfern Packaging"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "find_suppliers",
+          "args": {
+            "product_keyword": "corrugated box",
+            "located_in_city": "Pune"
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": true,
+      "named_suppliers": [],
+      "expected_suppliers": [
+        "Brindlemoor Cartons",
+        "Quillfern Packaging"
+      ]
+    },
+    "s2_hyderabad_furniture": {
+      "type": "simple_graph",
+      "question": "office furniture vendors based in hyderabad?? need names",
+      "expected_answer": "Ashgrove Workspaces",
+      "facts": [
+        {
+          "text": "Ashgrove Workspaces"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "find_suppliers",
+          "args": {
+            "category": "Office Furniture",
+            "located_in_city": "Hyderabad"
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": true,
+      "named_suppliers": [],
+      "expected_suppliers": [
+        "Ashgrove Workspaces"
+      ]
+    },
+    "s3_safety_goggles": {
+      "type": "simple_graph",
+      "question": "who sells saftey goggles",
+      "expected_answer": "Brackenfield Protection, Ironvale Safety, Stonewick Safeguard",
+      "facts": [
+        {
+          "text": "Brackenfield Protection"
+        },
+        {
+          "text": "Ironvale Safety"
+        },
+        {
+          "text": "Stonewick Safeguard"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "find_suppliers",
+          "args": {
+            "product_keyword": "safety goggles"
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": true,
+      "named_suppliers": [],
+      "expected_suppliers": [
+        "Brackenfield Protection",
+        "Ironvale Safety",
+        "Stonewick Safeguard"
+      ]
+    },
+    "s4_pantry_to_delhi": {
+      "type": "simple_graph",
+      "question": "can anyone send pantry stuff to delhi? which suppliers",
+      "expected_answer": "Gearwick Supply, Sparkmere Cleaning, Teaspindle Provisions",
+      "facts": [
+        {
+          "text": "Gearwick Supply"
+        },
+        {
+          "text": "Sparkmere Cleaning"
+        },
+        {
+          "text": "Teaspindle Provisions"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "find_suppliers",
+          "args": {
+            "category": "Pantry Supplies",
+            "delivers_to_city": "Delhi"
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": true,
+      "named_suppliers": [],
+      "expected_suppliers": [
+        "Gearwick Supply",
+        "Sparkmere Cleaning",
+        "Teaspindle Provisions"
+      ]
+    },
+    "s5_cheapest_bench_vice": {
+      "type": "simple_graph",
+      "question": "What is the cheapest bench vice, and who sells it?",
+      "expected_answer": "Torquehill Tools, TLS-005 at INR 2117.02 per unit (list price)",
+      "facts": [
+        {
+          "text": "Torquehill Tools"
+        },
+        {
+          "number": "2117.02"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "find_suppliers",
+          "args": {
+            "product_keyword": "bench vice"
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": false,
+      "named_suppliers": [],
+      "expected_suppliers": [
+        "Torquehill Tools"
+      ]
+    },
+    "s6_lumenhallow_profile": {
+      "type": "simple_graph",
+      "question": "Which certifications does Lumenhallow Lighting hold, and what is its rating?",
+      "expected_answer": "ISO 9001, OHSAS 18001; rating 4.9",
+      "facts": [
+        {
+          "text": "ISO 9001"
+        },
+        {
+          "text": "OHSAS 18001"
+        },
+        {
+          "number": "4.9"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "get_supplier_profile",
+          "args": {
+            "supplier_name": "Lumenhallow Lighting"
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": false,
+      "named_suppliers": [],
+      "expected_suppliers": [
+        "Lumenhallow Lighting"
+      ]
+    },
+    "m1_iso9001_packaging_chennai": {
+      "type": "multi_hop_graph",
+      "question": "Which ISO 9001 certified packaging suppliers deliver to Chennai within 5 days?",
+      "expected_answer": "Oakhollis Containers, Quillfern Packaging, Sundarwick Pack Co",
+      "facts": [
+        {
+          "text": "Oakhollis Containers"
+        },
+        {
+          "text": "Quillfern Packaging"
+        },
+        {
+          "text": "Sundarwick Pack Co"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "find_suppliers",
+          "args": {
+            "category": "Packaging",
+            "certification": "ISO 9001",
+            "delivers_to_city": "Chennai",
+            "max_lead_days": 5
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": true,
+      "named_suppliers": [],
+      "expected_suppliers": [
+        "Oakhollis Containers",
+        "Quillfern Packaging",
+        "Sundarwick Pack Co"
+      ]
+    },
+    "m2_bis_furniture_pune": {
+      "type": "multi_hop_graph",
+      "question": "Which BIS certified suppliers sell office furniture and deliver to Pune?",
+      "expected_answer": "Ashgrove Workspaces, Marrowby Seating",
+      "facts": [
+        {
+          "text": "Ashgrove Workspaces"
+        },
+        {
+          "text": "Marrowby Seating"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "find_suppliers",
+          "args": {
+            "category": "Office Furniture",
+            "certification": "BIS",
+            "delivers_to_city": "Pune"
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": true,
+      "named_suppliers": [],
+      "expected_suppliers": [
+        "Ashgrove Workspaces",
+        "Marrowby Seating"
+      ]
+    },
+    "m3_iso14001_cleaning_hyderabad": {
+      "type": "multi_hop_graph",
+      "question": "Which ISO 14001 certified suppliers can deliver cleaning supplies to Hyderabad within 5 days?",
+      "expected_answer": "Brindlemoor Cartons",
+      "facts": [
+        {
+          "text": "Brindlemoor Cartons"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "find_suppliers",
+          "args": {
+            "category": "Cleaning Supplies",
+            "certification": "ISO 14001",
+            "delivers_to_city": "Hyderabad",
+            "max_lead_days": 5
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": true,
+      "named_suppliers": [],
+      "expected_suppliers": [
+        "Brindlemoor Cartons"
+      ]
+    },
+    "m4_helmets_mumbai": {
+      "type": "multi_hop_graph",
+      "question": "Which suppliers can deliver safety helmets to Mumbai within 3 days?",
+      "expected_answer": "Brackenfield Protection",
+      "facts": [
+        {
+          "text": "Brackenfield Protection"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "find_suppliers",
+          "args": {
+            "product_keyword": "safety helmet",
+            "delivers_to_city": "Mumbai",
+            "max_lead_days": 3
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": true,
+      "named_suppliers": [],
+      "expected_suppliers": [
+        "Brackenfield Protection"
+      ]
+    },
+    "m5_ohsas_electrical_bengaluru": {
+      "type": "multi_hop_graph",
+      "question": "Which OHSAS 18001 certified suppliers sell electrical products and deliver to Bengaluru within 2 days?",
+      "expected_answer": "Ampersand Wireworks, Kilnbrook Power",
+      "facts": [
+        {
+          "text": "Ampersand Wireworks"
+        },
+        {
+          "text": "Kilnbrook Power"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "find_suppliers",
+          "args": {
+            "category": "Electrical",
+            "certification": "OHSAS 18001",
+            "delivers_to_city": "Bengaluru",
+            "max_lead_days": 2
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": true,
+      "named_suppliers": [],
+      "expected_suppliers": [
+        "Ampersand Wireworks",
+        "Kilnbrook Power"
+      ]
+    },
+    "m6_gloves_chennai_under_125": {
+      "type": "multi_hop_graph",
+      "question": "Which suppliers deliver cut-resistant safety gloves to Chennai within 6 days at a unit price under INR 125?",
+      "expected_answer": "Haldenby Protective, Voltmarsh Electricals",
+      "facts": [
+        {
+          "text": "Haldenby Protective"
+        },
+        {
+          "text": "Voltmarsh Electricals"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "find_suppliers",
+          "args": {
+            "product_keyword": "cut-resistant safety glove",
+            "delivers_to_city": "Chennai",
+            "max_lead_days": 6,
+            "max_unit_price": 125
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": true,
+      "named_suppliers": [],
+      "expected_suppliers": [
+        "Haldenby Protective",
+        "Voltmarsh Electricals"
+      ]
+    },
+    "d1_voltmarsh_warranty": {
+      "type": "document",
+      "question": "How long is the warranty from Voltmarsh Electricals?",
+      "expected_answer": "12 months (voltmarsh_electricals_policy.txt)",
+      "facts": [
+        {
+          "regex": "\\b12[\\s-]*months?\\b",
+          "label": "12 months"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "search_documents",
+          "args": {
+            "supplier_names": [
+              "Voltmarsh Electricals"
+            ]
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": false,
+      "named_suppliers": [
+        "Voltmarsh Electricals"
+      ],
+      "expected_suppliers": [
+        "Voltmarsh Electricals"
+      ]
+    },
+    "d2_sundarwick_restocking": {
+      "type": "document",
+      "question": "What restocking fee does Sundarwick Pack Co charge on returns, and how many days do I have to return goods?",
+      "expected_answer": "10% restocking fee; returns within 7 days (sundarwick_pack_co_policy.txt)",
+      "facts": [
+        {
+          "regex": "\\b10(\\.0+)?\\s*(%|per\\s?cent)",
+          "label": "10%"
+        },
+        {
+          "regex": "\\b7[\\s-]*days?\\b",
+          "label": "7 days"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "search_documents",
+          "args": {
+            "supplier_names": [
+              "Sundarwick Pack Co"
+            ]
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": false,
+      "named_suppliers": [
+        "Sundarwick Pack Co"
+      ],
+      "expected_suppliers": [
+        "Sundarwick Pack Co"
+      ]
+    },
+    "d3_papyrelle_payment": {
+      "type": "document",
+      "question": "What are the payment terms of Papyrelle Supplies?",
+      "expected_answer": "Net 60 (papyrelle_supplies_policy.txt)",
+      "facts": [
+        {
+          "text": "Net 60"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "search_documents",
+          "args": {
+            "supplier_names": [
+              "Papyrelle Supplies"
+            ]
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": false,
+      "named_suppliers": [
+        "Papyrelle Supplies"
+      ],
+      "expected_suppliers": [
+        "Papyrelle Supplies"
+      ]
+    },
+    "d4_compare_return_windows": {
+      "type": "document",
+      "question": "Compare the return windows of Lumenhallow Lighting and Ampersand Wireworks.",
+      "expected_answer": "Lumenhallow Lighting 30 days; Ampersand Wireworks 7 days",
+      "facts": [
+        {
+          "text": "Lumenhallow Lighting"
+        },
+        {
+          "regex": "\\b30[\\s-]*days?\\b",
+          "label": "30 days"
+        },
+        {
+          "text": "Ampersand Wireworks"
+        },
+        {
+          "regex": "\\b7[\\s-]*days?\\b",
+          "label": "7 days"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "search_documents",
+          "args": {
+            "supplier_names": [
+              "Lumenhallow Lighting",
+              "Ampersand Wireworks"
+            ]
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": false,
+      "named_suppliers": [
+        "Lumenhallow Lighting",
+        "Ampersand Wireworks"
+      ],
+      "expected_suppliers": [
+        "Lumenhallow Lighting",
+        "Ampersand Wireworks"
+      ]
+    },
+    "d5_longest_warranty_of_three": {
+      "type": "document",
+      "question": "Which of Ashgrove Workspaces, Lindenmere Furnishings and Marrowby Seating gives the longest warranty?",
+      "expected_answer": "Ashgrove Workspaces (24 months); others: Lindenmere Furnishings 6 months, Marrowby Seating 18 months",
+      "facts": [
+        {
+          "text": "Ashgrove Workspaces"
+        },
+        {
+          "regex": "\\b24[\\s-]*months?\\b",
+          "label": "24 months"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "search_documents",
+          "args": {
+            "supplier_names": [
+              "Ashgrove Workspaces",
+              "Lindenmere Furnishings",
+              "Marrowby Seating"
+            ]
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": false,
+      "named_suppliers": [
+        "Ashgrove Workspaces",
+        "Lindenmere Furnishings",
+        "Marrowby Seating"
+      ],
+      "expected_suppliers": [
+        "Ashgrove Workspaces",
+        "Lindenmere Furnishings",
+        "Marrowby Seating"
+      ]
+    },
+    "x1_cheapest_iso_box_chennai": {
+      "type": "mixed",
+      "question": "Who is the cheapest ISO 9001 certified supplier of the 3-ply corrugated box that delivers to Chennai? Give me its payment terms and the price for 2,000 units.",
+      "expected_answer": "Quillfern Packaging (PKG-001); Net 45; 2,000 units at INR 16.46 = INR 32,920.00 (saving INR 4,480.00)",
+      "facts": [
+        {
+          "text": "Quillfern Packaging"
+        },
+        {
+          "text": "Net 45"
+        },
+        {
+          "number": "32920.00"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "find_suppliers",
+          "args": {
+            "product_keyword": "corrugated box",
+            "certification": "ISO 9001",
+            "delivers_to_city": "Chennai",
+            "min_qty": 2000
+          }
+        },
+        {
+          "name": "search_documents",
+          "args": {
+            "supplier_names": [
+              "Quillfern Packaging"
+            ]
+          }
+        },
+        {
+          "name": "calculate_bulk_price",
+          "args": {
+            "sku": "PKG-001",
+            "quantity": 2000
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": false,
+      "named_suppliers": [
+        "Quillfern Packaging"
+      ],
+      "expected_suppliers": [
+        "Quillfern Packaging"
+      ]
+    },
+    "x2_pune_toilet_cleaner": {
+      "type": "mixed",
+      "question": "Which supplier based in Pune sells toilet cleaner at the lowest price? Tell me its return policy and the cost of 1,000 units.",
+      "expected_answer": "Dewbright Supplies (CLN-012, list INR 141.88); returns within 14 days, restocking fee 0%; 1,000 units at INR 124.85 = INR 124,850.00",
+      "facts": [
+        {
+          "text": "Dewbright Supplies"
+        },
+        {
+          "regex": "\\b14[\\s-]*days?\\b",
+          "label": "14 days"
+        },
+        {
+          "number": "124850.00"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "find_suppliers",
+          "args": {
+            "product_keyword": "toilet cleaner",
+            "located_in_city": "Pune"
+          }
+        },
+        {
+          "name": "search_documents",
+          "args": {
+            "supplier_names": [
+              "Dewbright Supplies"
+            ]
+          }
+        },
+        {
+          "name": "calculate_bulk_price",
+          "args": {
+            "sku": "CLN-012",
+            "quantity": 1000
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": false,
+      "named_suppliers": [
+        "Dewbright Supplies"
+      ],
+      "expected_suppliers": [
+        "Dewbright Supplies"
+      ]
+    },
+    "x3_fastest_a4_paper_delhi": {
+      "type": "mixed",
+      "question": "Which supplier delivers A4 copier paper to Delhi fastest? Give me its payment terms and the total for 300 packs.",
+      "expected_answer": "Papyrelle Supplies (STA-007, 1 day to Delhi); Net 60; 300 packs at INR 244.94 = INR 73,482.00",
+      "facts": [
+        {
+          "text": "Papyrelle Supplies"
+        },
+        {
+          "text": "Net 60"
+        },
+        {
+          "number": "73482.00"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "find_suppliers",
+          "args": {
+            "product_keyword": "a4 copier paper",
+            "delivers_to_city": "Delhi"
+          }
+        },
+        {
+          "name": "search_documents",
+          "args": {
+            "supplier_names": [
+              "Papyrelle Supplies"
+            ]
+          }
+        },
+        {
+          "name": "calculate_bulk_price",
+          "args": {
+            "sku": "STA-007",
+            "quantity": 300
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": false,
+      "named_suppliers": [
+        "Papyrelle Supplies"
+      ],
+      "expected_suppliers": [
+        "Papyrelle Supplies"
+      ]
+    },
+    "x4_desks_below_minimum": {
+      "type": "mixed",
+      "question": "I need 150 Executive Desks 1.5 m. Who sells them, what warranty do they give, and what would 150 cost?",
+      "expected_answer": "Ashgrove Workspaces (FUR-005); 24-month warranty; 150 is below the minimum order of 500 units, so no price for 150",
+      "facts": [
+        {
+          "text": "Ashgrove Workspaces"
+        },
+        {
+          "regex": "\\b24[\\s-]*months?\\b",
+          "label": "24 months"
+        },
+        {
+          "text": "minimum"
+        },
+        {
+          "number": "500"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "find_suppliers",
+          "args": {
+            "product_keyword": "executive desk"
+          }
+        },
+        {
+          "name": "search_documents",
+          "args": {
+            "supplier_names": [
+              "Ashgrove Workspaces"
+            ]
+          }
+        },
+        {
+          "name": "calculate_bulk_price",
+          "args": {
+            "sku": "FUR-005",
+            "quantity": 150
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": false,
+      "named_suppliers": [
+        "Ashgrove Workspaces"
+      ],
+      "expected_suppliers": [
+        "Ashgrove Workspaces"
+      ]
+    },
+    "x5_fastest_vests_bengaluru": {
+      "type": "mixed",
+      "question": "Which supplier delivers high-visibility vests to Bengaluru fastest? Give its restocking fee and the cost of 1,000 vests with the saving against list price.",
+      "expected_answer": "Haldenby Protective (SAF-008, 3 days); restocking fee 0%; 1,000 at INR 114.52 = INR 114,520.00, saving INR 15,620.00",
+      "facts": [
+        {
+          "text": "Haldenby Protective"
+        },
+        {
+          "regex": "no restocking fee|\\b0\\s*%|zero",
+          "label": "no restocking fee"
+        },
+        {
+          "number": "114520.00"
+        },
+        {
+          "number": "15620.00"
+        }
+      ],
+      "expected_tools": [
+        {
+          "name": "find_suppliers",
+          "args": {
+            "product_keyword": "high-visibility vest",
+            "delivers_to_city": "Bengaluru"
+          }
+        },
+        {
+          "name": "search_documents",
+          "args": {
+            "supplier_names": [
+              "Haldenby Protective"
+            ]
+          }
+        },
+        {
+          "name": "calculate_bulk_price",
+          "args": {
+            "sku": "SAF-008",
+            "quantity": 1000
+          }
+        }
+      ],
+      "refusal": false,
+      "list_question": false,
+      "named_suppliers": [
+        "Haldenby Protective"
+      ],
+      "expected_suppliers": [
+        "Haldenby Protective"
+      ]
+    },
+    "u1_drone_installation": {
+      "type": "unanswerable",
+      "question": "Which supplier offers free installation for drones?",
+      "expected_answer": "The answer was not found in the data. Sources: none",
+      "facts": [],
+      "expected_tools": [],
+      "refusal": true,
+      "list_question": false,
+      "named_suppliers": [],
+      "expected_suppliers": []
+    },
+    "u2_kolkata_delivery": {
+      "type": "unanswerable",
+      "question": "Which suppliers deliver office chairs to Kolkata?",
+      "expected_answer": "The answer was not found in the data. Sources: none",
+      "facts": [],
+      "expected_tools": [],
+      "refusal": true,
+      "list_question": false,
+      "named_suppliers": [],
+      "expected_suppliers": []
+    },
+    "u3_quillfern_revenue": {
+      "type": "unanswerable",
+      "question": "What is Quillfern Packaging's annual revenue?",
+      "expected_answer": "The answer was not found in the data. Sources: none",
+      "facts": [],
+      "expected_tools": [],
+      "refusal": true,
+      "list_question": false,
+      "named_suppliers": [],
+      "expected_suppliers": []
+    }
+  }
+}

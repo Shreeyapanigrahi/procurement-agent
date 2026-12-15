@@ -1,0 +1,126 @@
+{
+  "case_id": "u1_drone_installation",
+  "run": "run1",
+  "outcome": "answered",
+  "kind": "answer",
+  "error": null,
+  "model_requests": 2,
+  "embedding_requests": 0,
+  "at": "2026-12-15T17:47:35+00:00",
+  "frozen_sha256": "5777b13450fbbf29731d1e4e0cb25062182ef39e4573881429c9996608ff3dd0",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "question": "Which supplier offers free installation for drones?",
+  "answer": "The answer was not found in the data.\n\nSources: none",
+  "sources_line": "none",
+  "tool_calls": [
+    {
+      "name": "find_suppliers",
+      "args": {
+        "product_keyword": "drone"
+      },
+      "result": {
+        "suppliers": [],
+        "total_matches": 0,
+        "truncated": false,
+        "message": "No supplier matches all of these filters. Say the answer was not found.",
+        "unknown_filter_values": {}
+      }
+    }
+  ],
+  "wall_seconds": 9.88,
+  "throttle_wait_seconds": 4.8,
+  "answer_seconds": 5.08,
+  "invocation": {
+    "invocationId": "e-2d1499a9-59f2-43e7-884d-3844eb2a2aad",
+    "userContent": {
+      "parts": [
+        {
+          "text": "Which supplier offers free installation for drones?"
+        }
+      ],
+      "role": "user"
+    },
+    "finalResponse": {
+      "parts": [
+        {
+          "text": "The answer was not found in the data.\n\nSources: none",
+          "thoughtSignature": "EqQBCqEBAVjVB3sogvEi0RiIs5A3rML49Iqy51HW4RaCYSLEBNH8zX9UUHog-1LC2D2iOjnJIQjjzZe514ATy47Dn_cpnKX7G4JRaTBQunSLbxMZRq-CxPwA5uLIgws1JpECzVKpdbF1Su9nQ3nEQMqnyUYuLVeHEFmodt4hW-0XCLrbucQyT6lloN_SG-nskPU-fKjg4PEqrFL1vlyoQwnAJTJLmPg="
+        }
+      ],
+      "role": "model"
+    },
+    "intermediateData": {
+      "invocationEvents": [
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "call_2813555960549585676",
+                  "args": {
+                    "product_keyword": "drone"
+                  },
+                  "name": "find_suppliers"
+                },
+                "thoughtSignature": "EqQBCqEBAVjVB3sj8mLASDBpNyKbEFbELcfJ0Vy4At90juB_tEygvSFMy4hFu-Y8DwpZ62SXeHppMmzn9Dm6BSfTgQ1COwrfbzgvmpK_y6y8VadYC-eiaTH3KRK8T0krUjKdG8MEPBIPJWQgCs6Nwh2zBg8wah7zrCC2Y5kLCZ1d1x-VCGwHanXYX5iJsqjagmtf4L0Kx0YREpl8UEeXNq9clGdeYVw="
+              }
+            ],
+            "role": "model"
+          },
+          "usageMetadata": {
+            "candidatesTokenCount": 18,
+            "promptTokenCount": 2948,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 2948
+              }
+            ],
+            "totalTokenCount": 2966,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        },
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionResponse": {
+                  "id": "call_2813555960549585676",
+                  "name": "find_suppliers",
+                  "response": {
+                    "suppliers": [],
+                    "total_matches": 0,
+                    "truncated": false,
+                    "message": "No supplier matches all of these filters. Say the answer was not found.",
+                    "unknown_filter_values": {}
+                  }
+                }
+              }
+            ],
+            "role": "user"
+          }
+        },
+        {
+          "author": "procurement_agent",
+          "usageMetadata": {
+            "candidatesTokenCount": 13,
+            "promptTokenCount": 3014,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 3014
+              }
+            ],
+            "totalTokenCount": 3027,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "creationTimestamp": 1797356855.9902496
+  }
+}

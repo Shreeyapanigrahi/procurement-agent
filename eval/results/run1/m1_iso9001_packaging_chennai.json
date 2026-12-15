@@ -1,0 +1,606 @@
+{
+  "case_id": "m1_iso9001_packaging_chennai",
+  "run": "run1",
+  "outcome": "answered",
+  "kind": "answer",
+  "error": null,
+  "model_requests": 2,
+  "embedding_requests": 0,
+  "at": "2026-12-15T17:44:21+00:00",
+  "frozen_sha256": "5777b13450fbbf29731d1e4e0cb25062182ef39e4573881429c9996608ff3dd0",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "question": "Which ISO 9001 certified packaging suppliers deliver to Chennai within 5 days?",
+  "answer": "The ISO 9001 certified packaging suppliers that deliver to Chennai within 5 days are:\n- Quillfern Packaging\n- Sundarwick Pack Co\n- Oakhollis Containers\n\nSources: Quillfern Packaging, Sundarwick Pack Co, Oakhollis Containers (supplier graph)",
+  "sources_line": "Quillfern Packaging, Sundarwick Pack Co, Oakhollis Containers (supplier graph)",
+  "tool_calls": [
+    {
+      "name": "find_suppliers",
+      "args": {
+        "category": "Packaging",
+        "certification": "ISO 9001",
+        "delivers_to_city": "Chennai",
+        "max_lead_days": 5
+      },
+      "result": {
+        "currency": "INR",
+        "price_basis": "list price (no quantity given)",
+        "total_matches": 12,
+        "truncated": true,
+        "matching_suppliers": [
+          "Quillfern Packaging",
+          "Sundarwick Pack Co",
+          "Oakhollis Containers"
+        ],
+        "suppliers": [
+          {
+            "supplier": "Quillfern Packaging",
+            "rating": 4.3,
+            "sku": "PKG-001",
+            "product": "Corrugated Box 3-Ply 12x10x8 in",
+            "category": "Packaging",
+            "list_price": 18.7,
+            "price_tiers": [
+              {
+                "min_qty": 100,
+                "unit_price": 17.76
+              },
+              {
+                "min_qty": 1000,
+                "unit_price": 16.46
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 14.96
+              }
+            ],
+            "unit_price": 18.7,
+            "min_order_qty": 100,
+            "lead_days": 4
+          },
+          {
+            "supplier": "Sundarwick Pack Co",
+            "rating": 4.6,
+            "sku": "PKG-011",
+            "product": "Corrugated Box 3-Ply 12x10x8 in",
+            "category": "Packaging",
+            "list_price": 22.0,
+            "price_tiers": [
+              {
+                "min_qty": 100,
+                "unit_price": 20.9
+              },
+              {
+                "min_qty": 1000,
+                "unit_price": 19.36
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 17.6
+              }
+            ],
+            "unit_price": 22.0,
+            "min_order_qty": 100,
+            "lead_days": 1
+          },
+          {
+            "supplier": "Oakhollis Containers",
+            "rating": 3.9,
+            "sku": "PKG-015",
+            "product": "Corrugated Box 3-Ply 12x10x8 in",
+            "category": "Packaging",
+            "list_price": 23.76,
+            "price_tiers": [
+              {
+                "min_qty": 100,
+                "unit_price": 22.57
+              },
+              {
+                "min_qty": 1000,
+                "unit_price": 20.91
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 19.01
+              }
+            ],
+            "unit_price": 23.76,
+            "min_order_qty": 100,
+            "lead_days": 5
+          },
+          {
+            "supplier": "Quillfern Packaging",
+            "rating": 4.3,
+            "sku": "PKG-004",
+            "product": "BOPP Packing Tape 48 mm x 100 m",
+            "category": "Packaging",
+            "list_price": 32.3,
+            "price_tiers": [
+              {
+                "min_qty": 100,
+                "unit_price": 30.68
+              },
+              {
+                "min_qty": 1000,
+                "unit_price": 28.42
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 25.84
+              }
+            ],
+            "unit_price": 32.3,
+            "min_order_qty": 100,
+            "lead_days": 4
+          },
+          {
+            "supplier": "Sundarwick Pack Co",
+            "rating": 4.6,
+            "sku": "PKG-014",
+            "product": "BOPP Packing Tape 48 mm x 100 m",
+            "category": "Packaging",
+            "list_price": 38.0,
+            "price_tiers": [
+              {
+                "min_qty": 100,
+                "unit_price": 36.1
+              },
+              {
+                "min_qty": 1000,
+                "unit_price": 33.44
+              }
+            ],
+            "unit_price": 38.0,
+            "min_order_qty": 100,
+            "lead_days": 1
+          },
+          {
+            "supplier": "Oakhollis Containers",
+            "rating": 3.9,
+            "sku": "PKG-018",
+            "product": "BOPP Packing Tape 48 mm x 100 m",
+            "category": "Packaging",
+            "list_price": 41.04,
+            "price_tiers": [
+              {
+                "min_qty": 1000,
+                "unit_price": 36.12
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 32.83
+              }
+            ],
+            "unit_price": 41.04,
+            "min_order_qty": 100,
+            "lead_days": 5
+          },
+          {
+            "supplier": "Quillfern Packaging",
+            "rating": 4.3,
+            "sku": "PKG-002",
+            "product": "Stretch Film Roll 500 mm",
+            "category": "Packaging",
+            "list_price": 263.5,
+            "price_tiers": [
+              {
+                "min_qty": 100,
+                "unit_price": 250.32
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 210.8
+              }
+            ],
+            "unit_price": 263.5,
+            "min_order_qty": 100,
+            "lead_days": 4
+          },
+          {
+            "supplier": "Sundarwick Pack Co",
+            "rating": 4.6,
+            "sku": "PKG-012",
+            "product": "Stretch Film Roll 500 mm",
+            "category": "Packaging",
+            "list_price": 310.0,
+            "price_tiers": [
+              {
+                "min_qty": 100,
+                "unit_price": 294.5
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 248.0
+              }
+            ],
+            "unit_price": 310.0,
+            "min_order_qty": 100,
+            "lead_days": 1
+          },
+          {
+            "supplier": "Oakhollis Containers",
+            "rating": 3.9,
+            "sku": "PKG-016",
+            "product": "Stretch Film Roll 500 mm",
+            "category": "Packaging",
+            "list_price": 334.8,
+            "price_tiers": [
+              {
+                "min_qty": 100,
+                "unit_price": 318.06
+              },
+              {
+                "min_qty": 1000,
+                "unit_price": 294.62
+              }
+            ],
+            "unit_price": 334.8,
+            "min_order_qty": 100,
+            "lead_days": 5
+          },
+          {
+            "supplier": "Quillfern Packaging",
+            "rating": 4.3,
+            "sku": "PKG-003",
+            "product": "Bubble Wrap Roll 1 m x 50 m",
+            "category": "Packaging",
+            "list_price": 357.0,
+            "price_tiers": [
+              {
+                "min_qty": 100,
+                "unit_price": 339.15
+              },
+              {
+                "min_qty": 1000,
+                "unit_price": 314.16
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 285.6
+              }
+            ],
+            "unit_price": 357.0,
+            "min_order_qty": 100,
+            "lead_days": 4
+          }
+        ],
+        "source": "graph: Supplier, Product, Category, City, Certification, PriceTier"
+      }
+    }
+  ],
+  "wall_seconds": 13.8,
+  "throttle_wait_seconds": 4.4,
+  "answer_seconds": 9.4,
+  "invocation": {
+    "invocationId": "e-bb8f1677-ac2f-46f2-8c6b-cde1b9397905",
+    "userContent": {
+      "parts": [
+        {
+          "text": "Which ISO 9001 certified packaging suppliers deliver to Chennai within 5 days?"
+        }
+      ],
+      "role": "user"
+    },
+    "finalResponse": {
+      "parts": [
+        {
+          "text": "The ISO 9001 certified packaging suppliers that deliver to Chennai within 5 days are:\n- Quillfern Packaging\n- Sundarwick Pack Co\n- Oakhollis Containers\n\nSources: Quillfern Packaging, Sundarwick Pack Co, Oakhollis Containers (supplier graph)",
+          "thoughtSignature": "EqMBCqABAVjVB3uxfv6iSKKTDd0NVj_9rGfJhcvpohtUiPMKCADDniPhBcx-E40zvDSBQVsqFd2jt-9pzFKdaVJFDdxmGs7EkrRpWcVnnH6mHp-vq2HZ-rOWG5j_X_2QmrpULbMEeCqFEFOqixdndjWUTS9sS-s0fkVVN9Z60MvYnPnBYgZ0wrILqUinw2TTxFeuZbNLV41f7DqLnrHkpcbjZsKcmA=="
+        }
+      ],
+      "role": "model"
+    },
+    "intermediateData": {
+      "invocationEvents": [
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "call_3987105880511692061",
+                  "args": {
+                    "category": "Packaging",
+                    "certification": "ISO 9001",
+                    "delivers_to_city": "Chennai",
+                    "max_lead_days": 5
+                  },
+                  "name": "find_suppliers"
+                },
+                "thoughtSignature": "EqMBCqABAVjVB3suMvV4gHk4mlcCPOlZ6cVQoNTb7jWRva9Lx8DnIUVOvvC1NVjXQ7MIEQqjIBvuQ6GhkGBWBJSmp7tljIg5LmuRzTTJdR6xsyNHVr06ujLcS7r6Wyz01p0QRIqjT018ENqbO4UTJOx8o2L52PIK0Rbd74AF5b57ehD2qWCLeaDEs_WNAnqMzWoV0H8Zgh0pnheBP1x3_bBPnsjqcw=="
+              }
+            ],
+            "role": "model"
+          },
+          "usageMetadata": {
+            "candidatesTokenCount": 46,
+            "promptTokenCount": 2958,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 2958
+              }
+            ],
+            "totalTokenCount": 3004,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        },
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionResponse": {
+                  "id": "call_3987105880511692061",
+                  "name": "find_suppliers",
+                  "response": {
+                    "currency": "INR",
+                    "price_basis": "list price (no quantity given)",
+                    "total_matches": 12,
+                    "truncated": true,
+                    "matching_suppliers": [
+                      "Quillfern Packaging",
+                      "Sundarwick Pack Co",
+                      "Oakhollis Containers"
+                    ],
+                    "suppliers": [
+                      {
+                        "supplier": "Quillfern Packaging",
+                        "rating": 4.3,
+                        "sku": "PKG-001",
+                        "product": "Corrugated Box 3-Ply 12x10x8 in",
+                        "category": "Packaging",
+                        "list_price": 18.7,
+                        "price_tiers": [
+                          {
+                            "min_qty": 100,
+                            "unit_price": 17.76
+                          },
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 16.46
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 14.96
+                          }
+                        ],
+                        "unit_price": 18.7,
+                        "min_order_qty": 100,
+                        "lead_days": 4
+                      },
+                      {
+                        "supplier": "Sundarwick Pack Co",
+                        "rating": 4.6,
+                        "sku": "PKG-011",
+                        "product": "Corrugated Box 3-Ply 12x10x8 in",
+                        "category": "Packaging",
+                        "list_price": 22.0,
+                        "price_tiers": [
+                          {
+                            "min_qty": 100,
+                            "unit_price": 20.9
+                          },
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 19.36
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 17.6
+                          }
+                        ],
+                        "unit_price": 22.0,
+                        "min_order_qty": 100,
+                        "lead_days": 1
+                      },
+                      {
+                        "supplier": "Oakhollis Containers",
+                        "rating": 3.9,
+                        "sku": "PKG-015",
+                        "product": "Corrugated Box 3-Ply 12x10x8 in",
+                        "category": "Packaging",
+                        "list_price": 23.76,
+                        "price_tiers": [
+                          {
+                            "min_qty": 100,
+                            "unit_price": 22.57
+                          },
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 20.91
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 19.01
+                          }
+                        ],
+                        "unit_price": 23.76,
+                        "min_order_qty": 100,
+                        "lead_days": 5
+                      },
+                      {
+                        "supplier": "Quillfern Packaging",
+                        "rating": 4.3,
+                        "sku": "PKG-004",
+                        "product": "BOPP Packing Tape 48 mm x 100 m",
+                        "category": "Packaging",
+                        "list_price": 32.3,
+                        "price_tiers": [
+                          {
+                            "min_qty": 100,
+                            "unit_price": 30.68
+                          },
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 28.42
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 25.84
+                          }
+                        ],
+                        "unit_price": 32.3,
+                        "min_order_qty": 100,
+                        "lead_days": 4
+                      },
+                      {
+                        "supplier": "Sundarwick Pack Co",
+                        "rating": 4.6,
+                        "sku": "PKG-014",
+                        "product": "BOPP Packing Tape 48 mm x 100 m",
+                        "category": "Packaging",
+                        "list_price": 38.0,
+                        "price_tiers": [
+                          {
+                            "min_qty": 100,
+                            "unit_price": 36.1
+                          },
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 33.44
+                          }
+                        ],
+                        "unit_price": 38.0,
+                        "min_order_qty": 100,
+                        "lead_days": 1
+                      },
+                      {
+                        "supplier": "Oakhollis Containers",
+                        "rating": 3.9,
+                        "sku": "PKG-018",
+                        "product": "BOPP Packing Tape 48 mm x 100 m",
+                        "category": "Packaging",
+                        "list_price": 41.04,
+                        "price_tiers": [
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 36.12
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 32.83
+                          }
+                        ],
+                        "unit_price": 41.04,
+                        "min_order_qty": 100,
+                        "lead_days": 5
+                      },
+                      {
+                        "supplier": "Quillfern Packaging",
+                        "rating": 4.3,
+                        "sku": "PKG-002",
+                        "product": "Stretch Film Roll 500 mm",
+                        "category": "Packaging",
+                        "list_price": 263.5,
+                        "price_tiers": [
+                          {
+                            "min_qty": 100,
+                            "unit_price": 250.32
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 210.8
+                          }
+                        ],
+                        "unit_price": 263.5,
+                        "min_order_qty": 100,
+                        "lead_days": 4
+                      },
+                      {
+                        "supplier": "Sundarwick Pack Co",
+                        "rating": 4.6,
+                        "sku": "PKG-012",
+                        "product": "Stretch Film Roll 500 mm",
+                        "category": "Packaging",
+                        "list_price": 310.0,
+                        "price_tiers": [
+                          {
+                            "min_qty": 100,
+                            "unit_price": 294.5
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 248.0
+                          }
+                        ],
+                        "unit_price": 310.0,
+                        "min_order_qty": 100,
+                        "lead_days": 1
+                      },
+                      {
+                        "supplier": "Oakhollis Containers",
+                        "rating": 3.9,
+                        "sku": "PKG-016",
+                        "product": "Stretch Film Roll 500 mm",
+                        "category": "Packaging",
+                        "list_price": 334.8,
+                        "price_tiers": [
+                          {
+                            "min_qty": 100,
+                            "unit_price": 318.06
+                          },
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 294.62
+                          }
+                        ],
+                        "unit_price": 334.8,
+                        "min_order_qty": 100,
+                        "lead_days": 5
+                      },
+                      {
+                        "supplier": "Quillfern Packaging",
+                        "rating": 4.3,
+                        "sku": "PKG-003",
+                        "product": "Bubble Wrap Roll 1 m x 50 m",
+                        "category": "Packaging",
+                        "list_price": 357.0,
+                        "price_tiers": [
+                          {
+                            "min_qty": 100,
+                            "unit_price": 339.15
+                          },
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 314.16
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 285.6
+                          }
+                        ],
+                        "unit_price": 357.0,
+                        "min_order_qty": 100,
+                        "lead_days": 4
+                      }
+                    ],
+                    "source": "graph: Supplier, Product, Category, City, Certification, PriceTier"
+                  }
+                }
+              }
+            ],
+            "role": "user"
+          }
+        },
+        {
+          "author": "procurement_agent",
+          "usageMetadata": {
+            "candidatesTokenCount": 59,
+            "promptTokenCount": 4434,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 4434
+              }
+            ],
+            "totalTokenCount": 4493,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "creationTimestamp": 1797356661.2594936
+  }
+}

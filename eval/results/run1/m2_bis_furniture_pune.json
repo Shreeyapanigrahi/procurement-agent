@@ -1,0 +1,394 @@
+{
+  "case_id": "m2_bis_furniture_pune",
+  "run": "run1",
+  "outcome": "answered",
+  "kind": "answer",
+  "error": null,
+  "model_requests": 2,
+  "embedding_requests": 0,
+  "at": "2026-12-15T17:44:27+00:00",
+  "frozen_sha256": "5777b13450fbbf29731d1e4e0cb25062182ef39e4573881429c9996608ff3dd0",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "question": "Which BIS certified suppliers sell office furniture and deliver to Pune?",
+  "answer": "The BIS-certified suppliers that sell office furniture and deliver to Pune are:\n- Marrowby Seating\n- Ashgrove Workspaces\n\nSources: Marrowby Seating, Ashgrove Workspaces; graph: Supplier, Product, Category, City, Certification, PriceTier",
+  "sources_line": "Marrowby Seating, Ashgrove Workspaces; graph: Supplier, Product, Category, City, Certification, PriceTier",
+  "tool_calls": [
+    {
+      "name": "find_suppliers",
+      "args": {
+        "category": "Office Furniture",
+        "delivers_to_city": "Pune",
+        "certification": "BIS"
+      },
+      "result": {
+        "currency": "INR",
+        "price_basis": "list price (no quantity given)",
+        "total_matches": 6,
+        "truncated": false,
+        "matching_suppliers": [
+          "Marrowby Seating",
+          "Ashgrove Workspaces"
+        ],
+        "suppliers": [
+          {
+            "supplier": "Marrowby Seating",
+            "rating": 3.7,
+            "sku": "FUR-002",
+            "product": "Visitor Chair",
+            "category": "Office Furniture",
+            "list_price": 1905.9,
+            "price_tiers": [
+              {
+                "min_qty": 1000,
+                "unit_price": 1677.19
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 1524.72
+              }
+            ],
+            "unit_price": 1905.9,
+            "min_order_qty": 200,
+            "lead_days": 2
+          },
+          {
+            "supplier": "Ashgrove Workspaces",
+            "rating": 3.1,
+            "sku": "FUR-004",
+            "product": "Bookshelf 5-Shelf",
+            "category": "Office Furniture",
+            "list_price": 3882.98,
+            "price_tiers": [
+              {
+                "min_qty": 1000,
+                "unit_price": 3417.02
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 3106.38
+              }
+            ],
+            "unit_price": 3882.98,
+            "min_order_qty": 500,
+            "lead_days": 5
+          },
+          {
+            "supplier": "Marrowby Seating",
+            "rating": 3.7,
+            "sku": "FUR-001",
+            "product": "Workstation Desk 1.2 m",
+            "category": "Office Furniture",
+            "list_price": 5487.56,
+            "price_tiers": [
+              {
+                "min_qty": 1000,
+                "unit_price": 4829.05
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 4390.05
+              }
+            ],
+            "unit_price": 5487.56,
+            "min_order_qty": 200,
+            "lead_days": 2
+          },
+          {
+            "supplier": "Ashgrove Workspaces",
+            "rating": 3.1,
+            "sku": "FUR-006",
+            "product": "Filing Cabinet 4-Drawer",
+            "category": "Office Furniture",
+            "list_price": 6322.33,
+            "price_tiers": [
+              {
+                "min_qty": 1000,
+                "unit_price": 5563.65
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 5057.86
+              }
+            ],
+            "unit_price": 6322.33,
+            "min_order_qty": 500,
+            "lead_days": 5
+          },
+          {
+            "supplier": "Ashgrove Workspaces",
+            "rating": 3.1,
+            "sku": "FUR-005",
+            "product": "Executive Desk 1.5 m",
+            "category": "Office Furniture",
+            "list_price": 7655.27,
+            "price_tiers": [
+              {
+                "min_qty": 1000,
+                "unit_price": 6736.64
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 6124.22
+              }
+            ],
+            "unit_price": 7655.27,
+            "min_order_qty": 500,
+            "lead_days": 5
+          },
+          {
+            "supplier": "Marrowby Seating",
+            "rating": 3.7,
+            "sku": "FUR-003",
+            "product": "Conference Table 8-Seat",
+            "category": "Office Furniture",
+            "list_price": 26323.51,
+            "price_tiers": [
+              {
+                "min_qty": 1000,
+                "unit_price": 23164.69
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 21058.81
+              }
+            ],
+            "unit_price": 26323.51,
+            "min_order_qty": 200,
+            "lead_days": 2
+          }
+        ],
+        "source": "graph: Supplier, Product, Category, City, Certification, PriceTier"
+      }
+    }
+  ],
+  "wall_seconds": 6.19,
+  "throttle_wait_seconds": 2.5,
+  "answer_seconds": 3.69,
+  "invocation": {
+    "invocationId": "e-26323708-8034-488d-8075-27c294c63aac",
+    "userContent": {
+      "parts": [
+        {
+          "text": "Which BIS certified suppliers sell office furniture and deliver to Pune?"
+        }
+      ],
+      "role": "user"
+    },
+    "finalResponse": {
+      "parts": [
+        {
+          "text": "The BIS-certified suppliers that sell office furniture and deliver to Pune are:\n- Marrowby Seating\n- Ashgrove Workspaces\n\nSources: Marrowby Seating, Ashgrove Workspaces; graph: Supplier, Product, Category, City, Certification, PriceTier",
+          "thoughtSignature": "EqMBCqABAVjVB3t6C-c9WkkJHoKCHekwqoafJs4yzsGDRuDmv5XDsbRoUsm1XHwmV_nGHxFwxY3z6tW6vlR3_Q-I08JeDNr_Np86wV8v66kgeoWFJvMTj3yTeALtG2G_0-RTqlIviYyYtO0LeTv9bZKq5MIZza3XrEgfQonOCsKyhrCeskzEfSh4EBOpcA_oOENepnwUnlKTsQrznXjvTFi7Kxps7w=="
+        }
+      ],
+      "role": "model"
+    },
+    "intermediateData": {
+      "invocationEvents": [
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "call_6026891315584677978",
+                  "args": {
+                    "category": "Office Furniture",
+                    "delivers_to_city": "Pune",
+                    "certification": "BIS"
+                  },
+                  "name": "find_suppliers"
+                },
+                "thoughtSignature": "EqMBCqABAVjVB3s9EQQdSBDv1m7kBohvzw5PRQYCD25tRQQeL5OO6jrUfz7GC4-tarpXAJTzeDHNtTRxIf3bAWmZGDfy3e0tj3Q7e3Q2aaGN4AaXx2JsG0POLKX3K00fvwjossb1YZ2PELl9UVBU01Iecwc3aFCvJTnGygVzKhCBRZu68niRErxRRHsiVYCOJJYG3kxVMmdV9Z4V9SNxshyQQnkwQA=="
+              }
+            ],
+            "role": "model"
+          },
+          "usageMetadata": {
+            "candidatesTokenCount": 34,
+            "promptTokenCount": 2952,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 2952
+              }
+            ],
+            "totalTokenCount": 2986,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        },
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionResponse": {
+                  "id": "call_6026891315584677978",
+                  "name": "find_suppliers",
+                  "response": {
+                    "currency": "INR",
+                    "price_basis": "list price (no quantity given)",
+                    "total_matches": 6,
+                    "truncated": false,
+                    "matching_suppliers": [
+                      "Marrowby Seating",
+                      "Ashgrove Workspaces"
+                    ],
+                    "suppliers": [
+                      {
+                        "supplier": "Marrowby Seating",
+                        "rating": 3.7,
+                        "sku": "FUR-002",
+                        "product": "Visitor Chair",
+                        "category": "Office Furniture",
+                        "list_price": 1905.9,
+                        "price_tiers": [
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 1677.19
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 1524.72
+                          }
+                        ],
+                        "unit_price": 1905.9,
+                        "min_order_qty": 200,
+                        "lead_days": 2
+                      },
+                      {
+                        "supplier": "Ashgrove Workspaces",
+                        "rating": 3.1,
+                        "sku": "FUR-004",
+                        "product": "Bookshelf 5-Shelf",
+                        "category": "Office Furniture",
+                        "list_price": 3882.98,
+                        "price_tiers": [
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 3417.02
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 3106.38
+                          }
+                        ],
+                        "unit_price": 3882.98,
+                        "min_order_qty": 500,
+                        "lead_days": 5
+                      },
+                      {
+                        "supplier": "Marrowby Seating",
+                        "rating": 3.7,
+                        "sku": "FUR-001",
+                        "product": "Workstation Desk 1.2 m",
+                        "category": "Office Furniture",
+                        "list_price": 5487.56,
+                        "price_tiers": [
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 4829.05
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 4390.05
+                          }
+                        ],
+                        "unit_price": 5487.56,
+                        "min_order_qty": 200,
+                        "lead_days": 2
+                      },
+                      {
+                        "supplier": "Ashgrove Workspaces",
+                        "rating": 3.1,
+                        "sku": "FUR-006",
+                        "product": "Filing Cabinet 4-Drawer",
+                        "category": "Office Furniture",
+                        "list_price": 6322.33,
+                        "price_tiers": [
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 5563.65
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 5057.86
+                          }
+                        ],
+                        "unit_price": 6322.33,
+                        "min_order_qty": 500,
+                        "lead_days": 5
+                      },
+                      {
+                        "supplier": "Ashgrove Workspaces",
+                        "rating": 3.1,
+                        "sku": "FUR-005",
+                        "product": "Executive Desk 1.5 m",
+                        "category": "Office Furniture",
+                        "list_price": 7655.27,
+                        "price_tiers": [
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 6736.64
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 6124.22
+                          }
+                        ],
+                        "unit_price": 7655.27,
+                        "min_order_qty": 500,
+                        "lead_days": 5
+                      },
+                      {
+                        "supplier": "Marrowby Seating",
+                        "rating": 3.7,
+                        "sku": "FUR-003",
+                        "product": "Conference Table 8-Seat",
+                        "category": "Office Furniture",
+                        "list_price": 26323.51,
+                        "price_tiers": [
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 23164.69
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 21058.81
+                          }
+                        ],
+                        "unit_price": 26323.51,
+                        "min_order_qty": 200,
+                        "lead_days": 2
+                      }
+                    ],
+                    "source": "graph: Supplier, Product, Category, City, Certification, PriceTier"
+                  }
+                }
+              }
+            ],
+            "role": "user"
+          }
+        },
+        {
+          "author": "procurement_agent",
+          "usageMetadata": {
+            "candidatesTokenCount": 56,
+            "promptTokenCount": 3850,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 3850
+              }
+            ],
+            "totalTokenCount": 3906,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "creationTimestamp": 1797356667.447686
+  }
+}

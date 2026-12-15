@@ -1,0 +1,344 @@
+{
+  "case_id": "u3_quillfern_revenue",
+  "run": "run1",
+  "outcome": "answered",
+  "kind": "answer",
+  "error": null,
+  "model_requests": 2,
+  "embedding_requests": 0,
+  "at": "2026-12-15T17:48:02+00:00",
+  "frozen_sha256": "5777b13450fbbf29731d1e4e0cb25062182ef39e4573881429c9996608ff3dd0",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "question": "What is Quillfern Packaging's annual revenue?",
+  "answer": "The annual revenue for Quillfern Packaging is not available in the data.\n\nSources: Quillfern Packaging supplier profile from the supplier graph.",
+  "sources_line": "Quillfern Packaging supplier profile from the supplier graph.",
+  "tool_calls": [
+    {
+      "name": "get_supplier_profile",
+      "args": {
+        "supplier_name": "Quillfern Packaging"
+      },
+      "result": {
+        "name": "Quillfern Packaging",
+        "rating": 4.3,
+        "founded_year": 2004,
+        "located_in": "Pune",
+        "certifications": [
+          "FSC",
+          "ISO 9001"
+        ],
+        "delivers_to": [
+          {
+            "city": "Bengaluru",
+            "lead_days": 3
+          },
+          {
+            "city": "Chennai",
+            "lead_days": 4
+          },
+          {
+            "city": "Hyderabad",
+            "lead_days": 3
+          },
+          {
+            "city": "Mumbai",
+            "lead_days": 2
+          },
+          {
+            "city": "Pune",
+            "lead_days": 1
+          }
+        ],
+        "products": [
+          {
+            "tiers": [
+              {
+                "min_qty": 100,
+                "unit_price": 17.76
+              },
+              {
+                "min_qty": 1000,
+                "unit_price": 16.46
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 14.96
+              }
+            ],
+            "min_order_qty": 100,
+            "name": "Corrugated Box 3-Ply 12x10x8 in",
+            "list_price": 18.7,
+            "sku": "PKG-001",
+            "category": "Packaging"
+          },
+          {
+            "tiers": [
+              {
+                "min_qty": 100,
+                "unit_price": 250.32
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 210.8
+              }
+            ],
+            "min_order_qty": 100,
+            "name": "Stretch Film Roll 500 mm",
+            "list_price": 263.5,
+            "sku": "PKG-002",
+            "category": "Packaging"
+          },
+          {
+            "tiers": [
+              {
+                "min_qty": 100,
+                "unit_price": 339.15
+              },
+              {
+                "min_qty": 1000,
+                "unit_price": 314.16
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 285.6
+              }
+            ],
+            "min_order_qty": 100,
+            "name": "Bubble Wrap Roll 1 m x 50 m",
+            "list_price": 357.0,
+            "sku": "PKG-003",
+            "category": "Packaging"
+          },
+          {
+            "tiers": [
+              {
+                "min_qty": 100,
+                "unit_price": 30.68
+              },
+              {
+                "min_qty": 1000,
+                "unit_price": 28.42
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 25.84
+              }
+            ],
+            "min_order_qty": 100,
+            "name": "BOPP Packing Tape 48 mm x 100 m",
+            "list_price": 32.3,
+            "sku": "PKG-004",
+            "category": "Packaging"
+          }
+        ],
+        "currency": "INR",
+        "source": "graph: Supplier node and its relationships"
+      }
+    }
+  ],
+  "wall_seconds": 7.87,
+  "throttle_wait_seconds": 2.8,
+  "answer_seconds": 5.07,
+  "invocation": {
+    "invocationId": "e-5f08022b-361c-4216-b8fb-1b74bd4f5af4",
+    "userContent": {
+      "parts": [
+        {
+          "text": "What is Quillfern Packaging's annual revenue?"
+        }
+      ],
+      "role": "user"
+    },
+    "finalResponse": {
+      "parts": [
+        {
+          "text": "The annual revenue for Quillfern Packaging is not available in the data.\n\nSources: Quillfern Packaging supplier profile from the supplier graph.",
+          "thoughtSignature": "EqQBCqEBAVjVB3tsOLajitE5eHvGVOjpr0DMfQYdpdMJmLptCjsW5ONRgJstVTEZWf4c161wbPSLdjZlRmFYBQAWICSBjEc4mVkBthGaJ0CG-rSHwGUwiYDf2usbYt1obIWDu4Rlf8BJ3hB9dZj3Jzw2x3D8K0U_NvfUZQ945uHvmtPUk_5_57DTsrG0Os8efBXygSfvccv-gldssuyYsXacFGNE7HY="
+        }
+      ],
+      "role": "model"
+    },
+    "intermediateData": {
+      "invocationEvents": [
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "call_16434251412114565095",
+                  "args": {
+                    "supplier_name": "Quillfern Packaging"
+                  },
+                  "name": "get_supplier_profile"
+                },
+                "thoughtSignature": "EqQBCqEBAVjVB3vKXWOLVy7CzD2utIydWAKPp8AtR5uoV1mc_XpQ17lbaQ2Rk1fTuoS9g1n9A2ViQ-FMomymxErSx2K_xdziwMgjc0mlQOEdOrtoLFETgvvgj-FRqkq5ciKZF1Gho9QQ8wPapxea8-iudjHQ2PjIfK88a6EC-KoH5fEhY5876Md56yslF8HXG55FHO9mkx_PngBS_Z-Vweo3it8yATg="
+              }
+            ],
+            "role": "model"
+          },
+          "usageMetadata": {
+            "candidatesTokenCount": 23,
+            "promptTokenCount": 2950,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 2950
+              }
+            ],
+            "totalTokenCount": 2973,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        },
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionResponse": {
+                  "id": "call_16434251412114565095",
+                  "name": "get_supplier_profile",
+                  "response": {
+                    "name": "Quillfern Packaging",
+                    "rating": 4.3,
+                    "founded_year": 2004,
+                    "located_in": "Pune",
+                    "certifications": [
+                      "FSC",
+                      "ISO 9001"
+                    ],
+                    "delivers_to": [
+                      {
+                        "city": "Bengaluru",
+                        "lead_days": 3
+                      },
+                      {
+                        "city": "Chennai",
+                        "lead_days": 4
+                      },
+                      {
+                        "city": "Hyderabad",
+                        "lead_days": 3
+                      },
+                      {
+                        "city": "Mumbai",
+                        "lead_days": 2
+                      },
+                      {
+                        "city": "Pune",
+                        "lead_days": 1
+                      }
+                    ],
+                    "products": [
+                      {
+                        "tiers": [
+                          {
+                            "min_qty": 100,
+                            "unit_price": 17.76
+                          },
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 16.46
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 14.96
+                          }
+                        ],
+                        "min_order_qty": 100,
+                        "name": "Corrugated Box 3-Ply 12x10x8 in",
+                        "list_price": 18.7,
+                        "sku": "PKG-001",
+                        "category": "Packaging"
+                      },
+                      {
+                        "tiers": [
+                          {
+                            "min_qty": 100,
+                            "unit_price": 250.32
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 210.8
+                          }
+                        ],
+                        "min_order_qty": 100,
+                        "name": "Stretch Film Roll 500 mm",
+                        "list_price": 263.5,
+                        "sku": "PKG-002",
+                        "category": "Packaging"
+                      },
+                      {
+                        "tiers": [
+                          {
+                            "min_qty": 100,
+                            "unit_price": 339.15
+                          },
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 314.16
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 285.6
+                          }
+                        ],
+                        "min_order_qty": 100,
+                        "name": "Bubble Wrap Roll 1 m x 50 m",
+                        "list_price": 357.0,
+                        "sku": "PKG-003",
+                        "category": "Packaging"
+                      },
+                      {
+                        "tiers": [
+                          {
+                            "min_qty": 100,
+                            "unit_price": 30.68
+                          },
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 28.42
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 25.84
+                          }
+                        ],
+                        "min_order_qty": 100,
+                        "name": "BOPP Packing Tape 48 mm x 100 m",
+                        "list_price": 32.3,
+                        "sku": "PKG-004",
+                        "category": "Packaging"
+                      }
+                    ],
+                    "currency": "INR",
+                    "source": "graph: Supplier node and its relationships"
+                  }
+                }
+              }
+            ],
+            "role": "user"
+          }
+        },
+        {
+          "author": "procurement_agent",
+          "usageMetadata": {
+            "candidatesTokenCount": 27,
+            "promptTokenCount": 3554,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 3554
+              }
+            ],
+            "totalTokenCount": 3581,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "creationTimestamp": 1797356882.5841894
+  }
+}

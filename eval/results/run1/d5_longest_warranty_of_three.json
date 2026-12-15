@@ -1,0 +1,188 @@
+{
+  "case_id": "d5_longest_warranty_of_three",
+  "run": "run1",
+  "outcome": "answered",
+  "kind": "answer",
+  "error": null,
+  "model_requests": 2,
+  "embedding_requests": 1,
+  "at": "2026-12-15T17:45:59+00:00",
+  "frozen_sha256": "5777b13450fbbf29731d1e4e0cb25062182ef39e4573881429c9996608ff3dd0",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "question": "Which of Ashgrove Workspaces, Lindenmere Furnishings and Marrowby Seating gives the longest warranty?",
+  "answer": "Based on the supplier policies:\n\n- **Ashgrove Workspaces** gives a **24-month** warranty on all its products.\n- **Marrowby Seating** gives an **18-month** warranty on all its products.\n- **Lindenmere Furnishings** gives a **6-month** warranty on all its products.\n\nTherefore, **Ashgrove Workspaces** gives the longest warranty.\n\nSources: Ashgrove Workspaces, Lindenmere Furnishings, Marrowby Seating; ashgrove_workspaces_policy.txt, lindenmere_furnishings_policy.txt, marrowby_seating_policy.txt",
+  "sources_line": "Ashgrove Workspaces, Lindenmere Furnishings, Marrowby Seating; ashgrove_workspaces_policy.txt, lindenmere_furnishings_policy.txt, marrowby_seating_policy.txt",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "args": {
+        "question": "what is the warranty period for products",
+        "supplier_names": [
+          "Ashgrove Workspaces",
+          "Lindenmere Furnishings",
+          "Marrowby Seating"
+        ]
+      },
+      "result": {
+        "chunks": [
+          {
+            "supplier": "Marrowby Seating",
+            "source": "marrowby_seating_policy.txt",
+            "text": "Returns\nMarrowby Seating accepts returns within 10 days of delivery if the goods are unused and in their original packaging. No restocking fee applies to undamaged returns. Defective or damaged goods are replaced or refunded in full at no charge.\n\nWarranty\nMarrowby Seating gives a 18-month warranty on all its products. The warranty covers manufacturing defects from the date of delivery, and covered items are repaired or replaced free of charge.",
+            "score": 0.862
+          },
+          {
+            "supplier": "Lindenmere Furnishings",
+            "source": "lindenmere_furnishings_policy.txt",
+            "text": "Returns\nLindenmere Furnishings accepts returns within 10 days of delivery if the goods are unused and in their original packaging. No restocking fee applies to undamaged returns. Defective or damaged goods are replaced or refunded in full at no charge.\n\nWarranty\nLindenmere Furnishings gives a 6-month warranty on all its products. The warranty covers manufacturing defects from the date of delivery, and covered items are repaired or replaced free of charge.",
+            "score": 0.855
+          },
+          {
+            "supplier": "Ashgrove Workspaces",
+            "source": "ashgrove_workspaces_policy.txt",
+            "text": "Returns\nAshgrove Workspaces accepts returns within 10 days of delivery if the goods are unused and in their original packaging. No restocking fee applies to undamaged returns. Defective or damaged goods are replaced or refunded in full at no charge.\n\nWarranty\nAshgrove Workspaces gives a 24-month warranty on all its products. The warranty covers manufacturing defects from the date of delivery, and covered items are repaired or replaced free of charge.",
+            "score": 0.853
+          },
+          {
+            "supplier": "Marrowby Seating",
+            "source": "marrowby_seating_policy.txt",
+            "text": "Minimum order\nMarrowby Seating has a minimum order quantity of 200 units per product. Orders for fewer than 200 units of a product are not accepted.\n\nDelivery lead time\nMarrowby Seating delivers to 3 cities. Standard delivery lead times are: Bengaluru 2 days; Pune 2 days; Delhi 6 days.",
+            "score": 0.833
+          }
+        ],
+        "searched": [
+          "Ashgrove Workspaces",
+          "Lindenmere Furnishings",
+          "Marrowby Seating"
+        ]
+      }
+    }
+  ],
+  "wall_seconds": 6.51,
+  "throttle_wait_seconds": 2.5,
+  "answer_seconds": 4.01,
+  "invocation": {
+    "invocationId": "e-6414c703-c10d-42e5-b83e-c64f1ae6d07c",
+    "userContent": {
+      "parts": [
+        {
+          "text": "Which of Ashgrove Workspaces, Lindenmere Furnishings and Marrowby Seating gives the longest warranty?"
+        }
+      ],
+      "role": "user"
+    },
+    "finalResponse": {
+      "parts": [
+        {
+          "text": "Based on the supplier policies:\n\n- **Ashgrove Workspaces** gives a **24-month** warranty on all its products.\n- **Marrowby Seating** gives an **18-month** warranty on all its products.\n- **Lindenmere Furnishings** gives a **6-month** warranty on all its products.\n\nTherefore, **Ashgrove Workspaces** gives the longest warranty.\n\nSources: Ashgrove Workspaces, Lindenmere Furnishings, Marrowby Seating; ashgrove_workspaces_policy.txt, lindenmere_furnishings_policy.txt, marrowby_seating_policy.txt",
+          "thoughtSignature": "EqMBCqABAVjVB3tCyhw26MuSuw5YZn6Mrdly2oHj4EUzP4D_x695FiLy2Xg7sE9h0qgixvnENtoEKuARpMXGcyvimDnw0c7frBOfesuKGKTm65zEur0x7gM7C5aUaB0NW9ITXcVJbZ7udLCVZRHDXvaOLVTj5obFry2NBOxNkvh5OufKBiiCoHUir47C446XnQokXA64N5fThk1Hq_PngYBfCYRFDw=="
+        }
+      ],
+      "role": "model"
+    },
+    "intermediateData": {
+      "invocationEvents": [
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "call_9525805625931522339",
+                  "args": {
+                    "question": "what is the warranty period for products",
+                    "supplier_names": [
+                      "Ashgrove Workspaces",
+                      "Lindenmere Furnishings",
+                      "Marrowby Seating"
+                    ]
+                  },
+                  "name": "search_documents"
+                },
+                "thoughtSignature": "EqMBCqABAVjVB3ucN-Wp__QrNbSTLTcLB8Dbd7BqOjOl5Z_Bs7uHiL1xteBuhrzyOOlBrw4P7rBhnreL3XFYYeLIMVbieBIxLGRMsQEo017IEdt0Xr6tpND3qj3_Bbf0jJzotCLrd3Mjr1FmKHW6tYFIyHc9UMC9I4gKCrGGrODABphrViMgzCJjBW9TckXZpgOG2FRdp8NXrIykn5R6HZ6bFCk8Ow=="
+              }
+            ],
+            "role": "model"
+          },
+          "usageMetadata": {
+            "candidatesTokenCount": 50,
+            "promptTokenCount": 2963,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 2963
+              }
+            ],
+            "totalTokenCount": 3013,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        },
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionResponse": {
+                  "id": "call_9525805625931522339",
+                  "name": "search_documents",
+                  "response": {
+                    "chunks": [
+                      {
+                        "supplier": "Marrowby Seating",
+                        "source": "marrowby_seating_policy.txt",
+                        "text": "Returns\nMarrowby Seating accepts returns within 10 days of delivery if the goods are unused and in their original packaging. No restocking fee applies to undamaged returns. Defective or damaged goods are replaced or refunded in full at no charge.\n\nWarranty\nMarrowby Seating gives a 18-month warranty on all its products. The warranty covers manufacturing defects from the date of delivery, and covered items are repaired or replaced free of charge.",
+                        "score": 0.862
+                      },
+                      {
+                        "supplier": "Lindenmere Furnishings",
+                        "source": "lindenmere_furnishings_policy.txt",
+                        "text": "Returns\nLindenmere Furnishings accepts returns within 10 days of delivery if the goods are unused and in their original packaging. No restocking fee applies to undamaged returns. Defective or damaged goods are replaced or refunded in full at no charge.\n\nWarranty\nLindenmere Furnishings gives a 6-month warranty on all its products. The warranty covers manufacturing defects from the date of delivery, and covered items are repaired or replaced free of charge.",
+                        "score": 0.855
+                      },
+                      {
+                        "supplier": "Ashgrove Workspaces",
+                        "source": "ashgrove_workspaces_policy.txt",
+                        "text": "Returns\nAshgrove Workspaces accepts returns within 10 days of delivery if the goods are unused and in their original packaging. No restocking fee applies to undamaged returns. Defective or damaged goods are replaced or refunded in full at no charge.\n\nWarranty\nAshgrove Workspaces gives a 24-month warranty on all its products. The warranty covers manufacturing defects from the date of delivery, and covered items are repaired or replaced free of charge.",
+                        "score": 0.853
+                      },
+                      {
+                        "supplier": "Marrowby Seating",
+                        "source": "marrowby_seating_policy.txt",
+                        "text": "Minimum order\nMarrowby Seating has a minimum order quantity of 200 units per product. Orders for fewer than 200 units of a product are not accepted.\n\nDelivery lead time\nMarrowby Seating delivers to 3 cities. Standard delivery lead times are: Bengaluru 2 days; Pune 2 days; Delhi 6 days.",
+                        "score": 0.833
+                      }
+                    ],
+                    "searched": [
+                      "Ashgrove Workspaces",
+                      "Lindenmere Furnishings",
+                      "Marrowby Seating"
+                    ]
+                  }
+                }
+              }
+            ],
+            "role": "user"
+          }
+        },
+        {
+          "author": "procurement_agent",
+          "usageMetadata": {
+            "candidatesTokenCount": 139,
+            "promptTokenCount": 3556,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 3556
+              }
+            ],
+            "totalTokenCount": 3695,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "creationTimestamp": 1797356759.7344325
+  }
+}

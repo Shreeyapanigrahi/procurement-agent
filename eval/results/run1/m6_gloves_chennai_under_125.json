@@ -1,0 +1,228 @@
+{
+  "case_id": "m6_gloves_chennai_under_125",
+  "run": "run1",
+  "outcome": "answered",
+  "kind": "answer",
+  "error": null,
+  "model_requests": 2,
+  "embedding_requests": 0,
+  "at": "2026-12-15T17:45:09+00:00",
+  "frozen_sha256": "5777b13450fbbf29731d1e4e0cb25062182ef39e4573881429c9996608ff3dd0",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "question": "Which suppliers deliver cut-resistant safety gloves to Chennai within 6 days at a unit price under INR 125?",
+  "answer": "The suppliers that deliver cut-resistant safety gloves to Chennai within 6 days at a unit price under INR 125 are:\n\n- **Haldenby Protective** (Product: *Cut-Resistant Safety Gloves*, SKU: `SAF-010`, Unit Price: INR 114.83, Lead Time: 6 days)\n- **Voltmarsh Electricals** (Product: *Cut-Resistant Safety Gloves*, SKU: `SAF-004`, Unit Price: INR 120.02, Lead Time: 2 days)\n\nSources: Haldenby Protective, Voltmarsh Electricals; supplier graph.",
+  "sources_line": "Haldenby Protective, Voltmarsh Electricals; supplier graph.",
+  "tool_calls": [
+    {
+      "name": "find_suppliers",
+      "args": {
+        "delivers_to_city": "Chennai",
+        "max_unit_price": 125,
+        "max_lead_days": 6,
+        "product_keyword": "cut-resistant safety glove"
+      },
+      "result": {
+        "currency": "INR",
+        "price_basis": "list price (no quantity given)",
+        "total_matches": 2,
+        "truncated": false,
+        "matching_suppliers": [
+          "Haldenby Protective",
+          "Voltmarsh Electricals"
+        ],
+        "suppliers": [
+          {
+            "supplier": "Haldenby Protective",
+            "rating": 4.9,
+            "sku": "SAF-010",
+            "product": "Cut-Resistant Safety Gloves",
+            "category": "Safety Gear",
+            "list_price": 114.83,
+            "price_tiers": [
+              {
+                "min_qty": 1000,
+                "unit_price": 101.05
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 91.86
+              }
+            ],
+            "unit_price": 114.83,
+            "min_order_qty": 200,
+            "lead_days": 6
+          },
+          {
+            "supplier": "Voltmarsh Electricals",
+            "rating": 4.9,
+            "sku": "SAF-004",
+            "product": "Cut-Resistant Safety Gloves",
+            "category": "Safety Gear",
+            "list_price": 120.02,
+            "price_tiers": [
+              {
+                "min_qty": 1000,
+                "unit_price": 105.62
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 96.02
+              }
+            ],
+            "unit_price": 120.02,
+            "min_order_qty": 200,
+            "lead_days": 2
+          }
+        ],
+        "source": "graph: Supplier, Product, Category, City, Certification, PriceTier"
+      }
+    }
+  ],
+  "wall_seconds": 11.91,
+  "throttle_wait_seconds": 7.6,
+  "answer_seconds": 4.31,
+  "invocation": {
+    "invocationId": "e-7adb72ba-6431-4aad-9f17-04b36ff68e9f",
+    "userContent": {
+      "parts": [
+        {
+          "text": "Which suppliers deliver cut-resistant safety gloves to Chennai within 6 days at a unit price under INR 125?"
+        }
+      ],
+      "role": "user"
+    },
+    "finalResponse": {
+      "parts": [
+        {
+          "text": "The suppliers that deliver cut-resistant safety gloves to Chennai within 6 days at a unit price under INR 125 are:\n\n- **Haldenby Protective** (Product: *Cut-Resistant Safety Gloves*, SKU: `SAF-010`, Unit Price: INR 114.83, Lead Time: 6 days)\n- **Voltmarsh Electricals** (Product: *Cut-Resistant Safety Gloves*, SKU: `SAF-004`, Unit Price: INR 120.02, Lead Time: 2 days)\n\nSources: Haldenby Protective, Voltmarsh Electricals; supplier graph.",
+          "thoughtSignature": "EqMBCqABAVjVB3t8kUTb6G1kv8x7sB_kXQ7h1BU26kiD56E82Za6tMxhYErBhiirfBn2UvDLQQGqlUJG2snaemzDk79PW36o_NtLCsB2b6--WOz8q_JSg5TsCAIVExI5kLZjp2QXvE809xC6ghS7mT5WDwFE6L9euOEMCjmOg_2YWvK7XTosjFzF7ygWjTOIaldlwd60RZp9rSZDVcfmUdOui6pkgw=="
+        }
+      ],
+      "role": "model"
+    },
+    "intermediateData": {
+      "invocationEvents": [
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "call_2931576058010512816",
+                  "args": {
+                    "delivers_to_city": "Chennai",
+                    "max_unit_price": 125,
+                    "max_lead_days": 6,
+                    "product_keyword": "cut-resistant safety glove"
+                  },
+                  "name": "find_suppliers"
+                },
+                "thoughtSignature": "EqMBCqABAVjVB3ssPwiFGfflWOA2o2CIdT80Y2xb1L8Lk0BcGsktVLVMx0xNXL_xst3S0RuAfdXVGVQjR-UCeiDlmGKqpzPXWSf8Jr44xNUyXCwt2hHk-M0Yv8epsSDQOqceSHLvQj7XxfHX8iVxlSfLicryFcBXPv2RVnk3k0tezmJZxS1hFxgDX3wO-8NfBqm6zP0PjiPFIkC_OOBtQ4lcXdlpfQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "usageMetadata": {
+            "candidatesTokenCount": 51,
+            "promptTokenCount": 2965,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 2965
+              }
+            ],
+            "totalTokenCount": 3016,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        },
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionResponse": {
+                  "id": "call_2931576058010512816",
+                  "name": "find_suppliers",
+                  "response": {
+                    "currency": "INR",
+                    "price_basis": "list price (no quantity given)",
+                    "total_matches": 2,
+                    "truncated": false,
+                    "matching_suppliers": [
+                      "Haldenby Protective",
+                      "Voltmarsh Electricals"
+                    ],
+                    "suppliers": [
+                      {
+                        "supplier": "Haldenby Protective",
+                        "rating": 4.9,
+                        "sku": "SAF-010",
+                        "product": "Cut-Resistant Safety Gloves",
+                        "category": "Safety Gear",
+                        "list_price": 114.83,
+                        "price_tiers": [
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 101.05
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 91.86
+                          }
+                        ],
+                        "unit_price": 114.83,
+                        "min_order_qty": 200,
+                        "lead_days": 6
+                      },
+                      {
+                        "supplier": "Voltmarsh Electricals",
+                        "rating": 4.9,
+                        "sku": "SAF-004",
+                        "product": "Cut-Resistant Safety Gloves",
+                        "category": "Safety Gear",
+                        "list_price": 120.02,
+                        "price_tiers": [
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 105.62
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 96.02
+                          }
+                        ],
+                        "unit_price": 120.02,
+                        "min_order_qty": 200,
+                        "lead_days": 2
+                      }
+                    ],
+                    "source": "graph: Supplier, Product, Category, City, Certification, PriceTier"
+                  }
+                }
+              }
+            ],
+            "role": "user"
+          }
+        },
+        {
+          "author": "procurement_agent",
+          "usageMetadata": {
+            "candidatesTokenCount": 137,
+            "promptTokenCount": 3344,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 3344
+              }
+            ],
+            "totalTokenCount": 3481,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "creationTimestamp": 1797356709.3213413
+  }
+}
