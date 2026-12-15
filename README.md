@@ -5,7 +5,7 @@ purchase orders. It combines a Neo4j knowledge graph, supplier policy documents 
 search) and calculation tools, built with Google ADK on the Gemini API free tier.
 
 - **Live demo:** https://procurement-agent-app.streamlit.app
-- **Demo video (3 min):** https://drive.google.com/file/d/1oheyfuAHoa4XbK5HfsC_qsiizIIUbvrW/view?usp=drive_link
+- **Demo video (full walkthrough, about 9 minutes, 9:13):** https://drive.google.com/file/d/1oheyfuAHoa4XbK5HfsC_qsiizIIUbvrW/view?usp=drive_link
 - **Code:** https://github.com/Shreeyapanigrahi/procurement-agent
 
 > **Sample data, not real companies.** Every supplier, product, price, rating,
