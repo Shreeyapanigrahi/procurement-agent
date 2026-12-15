@@ -1,0 +1,171 @@
+{
+  "case_id": "d3_papyrelle_payment",
+  "run": "run2",
+  "outcome": "answered",
+  "kind": "answer",
+  "error": null,
+  "model_requests": 2,
+  "embedding_requests": 1,
+  "at": "2026-12-15T18:00:01+00:00",
+  "frozen_sha256": "5777b13450fbbf29731d1e4e0cb25062182ef39e4573881429c9996608ff3dd0",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "question": "What are the payment terms of Papyrelle Supplies?",
+  "answer": "The payment terms of Papyrelle Supplies are Net 60: payment is due 60 days after the invoice date.\n\nSources: Papyrelle Supplies, papyrelle_supplies_policy.txt",
+  "sources_line": "Papyrelle Supplies, papyrelle_supplies_policy.txt",
+  "tool_calls": [
+    {
+      "name": "search_documents",
+      "args": {
+        "question": "payment terms",
+        "supplier_names": [
+          "Papyrelle Supplies"
+        ]
+      },
+      "result": {
+        "chunks": [
+          {
+            "supplier": "Papyrelle Supplies",
+            "source": "papyrelle_supplies_policy.txt",
+            "text": "Papyrelle Supplies - Supplier Policy Document (sample data, not a real company)\n\nAbout Papyrelle Supplies\nPapyrelle Supplies was founded in 1991 and is based in Delhi. It mainly supplies stationery. It holds no formal quality certifications.\n\nPayment terms\nPapyrelle Supplies payment terms are Net 60: payment is due 60 days after the invoice date.",
+            "score": 0.836
+          },
+          {
+            "supplier": "Papyrelle Supplies",
+            "source": "papyrelle_supplies_policy.txt",
+            "text": "Minimum order\nPapyrelle Supplies has a minimum order quantity of 50 units per product. Orders for fewer than 50 units of a product are not accepted.\n\nDelivery lead time\nPapyrelle Supplies delivers to 3 cities. Standard delivery lead times are: Delhi 1 day; Pune 4 days; Bengaluru 5 days.",
+            "score": 0.821
+          },
+          {
+            "supplier": "Papyrelle Supplies",
+            "source": "papyrelle_supplies_policy.txt",
+            "text": "Returns\nPapyrelle Supplies accepts returns within 10 days of delivery if the goods are unused and in their original packaging. No restocking fee applies to undamaged returns. Defective or damaged goods are replaced or refunded in full at no charge.\n\nWarranty\nPapyrelle Supplies gives a 24-month warranty on all its products. The warranty covers manufacturing defects from the date of delivery, and covered items are repaired or replaced free of charge.",
+            "score": 0.815
+          }
+        ],
+        "searched": [
+          "Papyrelle Supplies"
+        ]
+      }
+    }
+  ],
+  "wall_seconds": 8.6,
+  "throttle_wait_seconds": 2.8,
+  "answer_seconds": 5.8,
+  "invocation": {
+    "invocationId": "e-6f79faa0-e1d9-4031-99bb-bb94eea05085",
+    "userContent": {
+      "parts": [
+        {
+          "text": "What are the payment terms of Papyrelle Supplies?"
+        }
+      ],
+      "role": "user"
+    },
+    "finalResponse": {
+      "parts": [
+        {
+          "text": "The payment"
+        },
+        {
+          "text": " terms of Papyrelle Supplies are Net 60: payment is due 60 days after the invoice date.\n\nSources: Papyrelle Supplies, papyrelle_supplies_policy.txt",
+          "thoughtSignature": "EqMBCqABAVjVB3shZ5R8DG6CY13gGlLnLMu7-zLOC8I31cC90YigA-f5cEgHT6MUCiKXCQlSywfmfB1gTlaZjQkdpEnnEz1tdg0gvNKkrlI6YVn03IieGyZ_8kqimQr4G4S4wWfhNibhZ4rpP3M4dC3HSpoJufyeBcHmWJ90c5ZLChF_v3g-WgFaqMcqIECac4Wc6OnWWDK9nIig83T9sylDoeHxMQ=="
+        }
+      ],
+      "role": "model"
+    },
+    "intermediateData": {
+      "invocationEvents": [
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "call_7139753454743226325",
+                  "args": {
+                    "question": "payment terms",
+                    "supplier_names": [
+                      "Papyrelle Supplies"
+                    ]
+                  },
+                  "name": "search_documents"
+                },
+                "thoughtSignature": "EqMBCqABAVjVB3uuHnMO9b6Drsm4_OnysOVj4U3sHFU2C5nvCR008OyD6edDQNyn6iNquSrvJhVh4klJQPKS55T5mNwv8Jw2WC1bdnkH6yvErV029EGXUaqVms4uqdc3Ix4XfkjbrQN0qdi0VEYOPEK79gPdsqTFO-UVsQ8iWsqlGGDIXccs0pm0CSQAb_Y7ZGTJbX5aS8Vjc_a8XwF5rLT-MYQkhw=="
+              }
+            ],
+            "role": "model"
+          },
+          "usageMetadata": {
+            "candidatesTokenCount": 28,
+            "promptTokenCount": 3116,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 3116
+              }
+            ],
+            "totalTokenCount": 3144,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        },
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionResponse": {
+                  "id": "call_7139753454743226325",
+                  "name": "search_documents",
+                  "response": {
+                    "chunks": [
+                      {
+                        "supplier": "Papyrelle Supplies",
+                        "source": "papyrelle_supplies_policy.txt",
+                        "text": "Papyrelle Supplies - Supplier Policy Document (sample data, not a real company)\n\nAbout Papyrelle Supplies\nPapyrelle Supplies was founded in 1991 and is based in Delhi. It mainly supplies stationery. It holds no formal quality certifications.\n\nPayment terms\nPapyrelle Supplies payment terms are Net 60: payment is due 60 days after the invoice date.",
+                        "score": 0.836
+                      },
+                      {
+                        "supplier": "Papyrelle Supplies",
+                        "source": "papyrelle_supplies_policy.txt",
+                        "text": "Minimum order\nPapyrelle Supplies has a minimum order quantity of 50 units per product. Orders for fewer than 50 units of a product are not accepted.\n\nDelivery lead time\nPapyrelle Supplies delivers to 3 cities. Standard delivery lead times are: Delhi 1 day; Pune 4 days; Bengaluru 5 days.",
+                        "score": 0.821
+                      },
+                      {
+                        "supplier": "Papyrelle Supplies",
+                        "source": "papyrelle_supplies_policy.txt",
+                        "text": "Returns\nPapyrelle Supplies accepts returns within 10 days of delivery if the goods are unused and in their original packaging. No restocking fee applies to undamaged returns. Defective or damaged goods are replaced or refunded in full at no charge.\n\nWarranty\nPapyrelle Supplies gives a 24-month warranty on all its products. The warranty covers manufacturing defects from the date of delivery, and covered items are repaired or replaced free of charge.",
+                        "score": 0.815
+                      }
+                    ],
+                    "searched": [
+                      "Papyrelle Supplies"
+                    ]
+                  }
+                }
+              }
+            ],
+            "role": "user"
+          }
+        },
+        {
+          "author": "procurement_agent",
+          "usageMetadata": {
+            "candidatesTokenCount": 44,
+            "promptTokenCount": 3520,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 3520
+              }
+            ],
+            "totalTokenCount": 3564,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "creationTimestamp": 1797357601.594103
+  }
+}

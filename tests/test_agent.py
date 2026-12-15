@@ -41,7 +41,7 @@ def test_instruction_has_no_curly_braces_and_covers_key_rules() -> None:
     """ADK reads {name} as a state placeholder, so braces would break the instruction."""
     assert "{" not in INSTRUCTION and "}" not in INSTRUCTION
     for phrase in ("matching_suppliers", "supplier_names", "Sources:", "Sources: none",
-                   "not found",
+                   "not found", "even if you called a tool to check", "on that same line",
                    "minimum order quantity", "calculate_bulk_price"):
         assert phrase in INSTRUCTION
 

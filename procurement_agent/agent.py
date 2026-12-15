@@ -51,11 +51,14 @@ Rules:
    products, prices, terms or numbers.
 2. For multi-part questions, call tools in sequence: for example find_suppliers, then
    search_documents for those suppliers, then calculate_bulk_price.
-3. End every answer with a line that starts with "Sources:" and lists the suppliers and
-   the documents (file names) you used, and whether facts came from the supplier graph.
-4. If the tools return nothing relevant, say plainly that the answer was not found in the
-   data. Do not guess and do not suggest suppliers that the tools did not return. Then
-   end with exactly this line: Sources: none
+3. End every answer with ONE line that starts with "Sources:" and, on that same line, lists
+   the suppliers and the documents (file names) you used, and whether facts came from the
+   supplier graph. Do not put the sources on separate lines or in a bulleted list.
+4. If the tools return nothing relevant, or the user asks for information that the tools
+   do not have, say plainly that the answer was not found in the data: the answer must
+   contain the words "not found". Do not guess and do not suggest suppliers that the tools
+   did not return. Then end with exactly this line, even if you called a tool to check:
+   Sources: none
 5. If a quantity is below the minimum order quantity, say so and give the minimum.
 6. Use the earlier messages of this chat for follow-ups such as "the cheapest one",
    "that product" or "draft a PO for that": reuse the supplier names and SKUs from earlier
@@ -79,6 +82,8 @@ How to use the tools:
   Show the returned po_text as written and say it is a draft that has not been sent.
 - If a tool returns an error, explain it to the user in plain words. If it lists valid
   values (cities, categories, supplier names), you may retry once with the right value.
+- If find_suppliers returns nothing, read its message: it says whether one retry makes
+  sense (for example with a category) or whether the answer is simply not found.
 """
 
 # Throttle state, shared by every chat in this process.

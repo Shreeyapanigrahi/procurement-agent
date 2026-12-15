@@ -1,0 +1,182 @@
+{
+  "case_id": "m4_helmets_mumbai",
+  "run": "run2",
+  "outcome": "answered",
+  "kind": "answer",
+  "error": null,
+  "model_requests": 2,
+  "embedding_requests": 0,
+  "at": "2026-12-15T17:59:09+00:00",
+  "frozen_sha256": "5777b13450fbbf29731d1e4e0cb25062182ef39e4573881429c9996608ff3dd0",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "question": "Which suppliers can deliver safety helmets to Mumbai within 3 days?",
+  "answer": "The supplier that can deliver safety helmets to Mumbai within 3 days is Brackenfield Protection (lead time: 2 days).\n\nSources: Brackenfield Protection; graph: Supplier, Product, Category, City, Certification, PriceTier",
+  "sources_line": "Brackenfield Protection; graph: Supplier, Product, Category, City, Certification, PriceTier",
+  "tool_calls": [
+    {
+      "name": "find_suppliers",
+      "args": {
+        "product_keyword": "safety helmet",
+        "max_lead_days": 3,
+        "delivers_to_city": "Mumbai"
+      },
+      "result": {
+        "currency": "INR",
+        "price_basis": "list price (no quantity given)",
+        "total_matches": 1,
+        "truncated": false,
+        "matching_suppliers": [
+          "Brackenfield Protection"
+        ],
+        "suppliers": [
+          {
+            "supplier": "Brackenfield Protection",
+            "rating": 2.8,
+            "sku": "SAF-015",
+            "product": "Safety Helmet",
+            "category": "Safety Gear",
+            "list_price": 208.71,
+            "price_tiers": [
+              {
+                "min_qty": 1000,
+                "unit_price": 183.66
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 166.97
+              }
+            ],
+            "unit_price": 208.71,
+            "min_order_qty": 200,
+            "lead_days": 2
+          }
+        ],
+        "source": "graph: Supplier, Product, Category, City, Certification, PriceTier"
+      }
+    }
+  ],
+  "wall_seconds": 9.74,
+  "throttle_wait_seconds": 6.0,
+  "answer_seconds": 3.74,
+  "invocation": {
+    "invocationId": "e-8ca5adc1-7aab-4d7f-8990-6abdf2dce28c",
+    "userContent": {
+      "parts": [
+        {
+          "text": "Which suppliers can deliver safety helmets to Mumbai within 3 days?"
+        }
+      ],
+      "role": "user"
+    },
+    "finalResponse": {
+      "parts": [
+        {
+          "text": "The supplier that can deliver safety helmets to Mumbai within 3 days is Brackenfield Protection (lead time: 2 days).\n\nSources: Brackenfield Protection; graph: Supplier, Product, Category, City, Certification, PriceTier",
+          "thoughtSignature": "EqMBCqABAVjVB3sDaRm9bls53Me1EHUsDua1tC5N9HNAgHyrYzF03vmNeJv9tJjan112k9OcwS0nuQeKrskLH-k3InGLUtHMQbvQwki2uKg7HNoR0eeTak3j9wccuc6vbYSM6BKxZ8uqOxpyhGchmqVMHnw5h65Gn_B8OdlPwCsekNt6OMWkAMPH53_Z7Ebn2725piFot-jjKs8kqctqFqTtO85utw=="
+        }
+      ],
+      "role": "model"
+    },
+    "intermediateData": {
+      "invocationEvents": [
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "call_16170880059694102560",
+                  "args": {
+                    "product_keyword": "safety helmet",
+                    "max_lead_days": 3,
+                    "delivers_to_city": "Mumbai"
+                  },
+                  "name": "find_suppliers"
+                },
+                "thoughtSignature": "EqMBCqABAVjVB3vhrfexhnyT5qsr27ihJ7kban1aFyddAMca4iJ7dZXHXMVY_imosYnt71wnlIPOucDlFhsymE7WHH8wssx_H8l2bLOeBrKTlHLS6SbcmSdieTQ2TDDQMbTxsKncQjcAMukL6w5GdpScNT5HF-sMvk0rlKtfWgTTW9BW2rpHQ31jdLvPtX22VrbhKrdZGY4qX9y5cDl5peMiHIqXVQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "usageMetadata": {
+            "candidatesTokenCount": 38,
+            "promptTokenCount": 3118,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 3118
+              }
+            ],
+            "totalTokenCount": 3156,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        },
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionResponse": {
+                  "id": "call_16170880059694102560",
+                  "name": "find_suppliers",
+                  "response": {
+                    "currency": "INR",
+                    "price_basis": "list price (no quantity given)",
+                    "total_matches": 1,
+                    "truncated": false,
+                    "matching_suppliers": [
+                      "Brackenfield Protection"
+                    ],
+                    "suppliers": [
+                      {
+                        "supplier": "Brackenfield Protection",
+                        "rating": 2.8,
+                        "sku": "SAF-015",
+                        "product": "Safety Helmet",
+                        "category": "Safety Gear",
+                        "list_price": 208.71,
+                        "price_tiers": [
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 183.66
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 166.97
+                          }
+                        ],
+                        "unit_price": 208.71,
+                        "min_order_qty": 200,
+                        "lead_days": 2
+                      }
+                    ],
+                    "source": "graph: Supplier, Product, Category, City, Certification, PriceTier"
+                  }
+                }
+              }
+            ],
+            "role": "user"
+          }
+        },
+        {
+          "author": "procurement_agent",
+          "usageMetadata": {
+            "candidatesTokenCount": 46,
+            "promptTokenCount": 3349,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 3349
+              }
+            ],
+            "totalTokenCount": 3395,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "creationTimestamp": 1797357549.4916823
+  }
+}

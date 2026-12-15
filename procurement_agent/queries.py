@@ -41,10 +41,13 @@ LIMIT $top_k
 # Price used for filtering and sorting = the tier price for $quantity (highest tier whose
 # minQty <= quantity); the list price if no quantity is given or no tier applies.
 # The fixed ORDER BY (price, supplier, product, sku) makes results repeatable.
+#   $keyword_words is the product keyword split into lower-case words (null if no keyword):
+#   every word must appear in the product name, in any order, so "3-ply corrugated box"
+#   finds "Corrugated Box 3-Ply 12x10x8 in" (changed in Step 8 after evaluation run 1).
 FIND_SUPPLIERS = """
 MATCH (s:Supplier)-[:SUPPLIES]->(p:Product)-[:IN_CATEGORY]->(c:Category)
 WHERE ($category IS NULL OR toLower(c.name) = toLower($category))
-  AND ($product_keyword IS NULL OR toLower(p.name) CONTAINS toLower($product_keyword))
+  AND ($keyword_words IS NULL OR all(w IN $keyword_words WHERE toLower(p.name) CONTAINS w))
   AND ($located_in_city IS NULL
        OR EXISTS { (s)-[:LOCATED_IN]->(h:City) WHERE toLower(h.name) = toLower($located_in_city) })
   AND ($certification IS NULL
@@ -74,6 +77,16 @@ CALL () { MATCH (c:Category) RETURN collect(c.name) AS categories }
 CALL () { MATCH (c:City) RETURN collect(c.name) AS cities }
 CALL () { MATCH (k:Certification) RETURN collect(k.name) AS certifications }
 RETURN categories, cities, certifications
+"""
+
+# Used only when find_suppliers found nothing: does ANY product match the keyword words
+# (and category, if given), ignoring every other filter? Tells "the keyword matches no
+# product" apart from "products exist but the other filters exclude them".
+COUNT_PRODUCTS_FOR_KEYWORD = """
+MATCH (p:Product)-[:IN_CATEGORY]->(c:Category)
+WHERE ($category IS NULL OR toLower(c.name) = toLower($category))
+  AND all(w IN $keyword_words WHERE toLower(p.name) CONTAINS w)
+RETURN count(p) AS products
 """
 
 LIST_SUPPLIER_NAMES = """

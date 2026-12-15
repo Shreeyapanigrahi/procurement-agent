@@ -1,0 +1,260 @@
+{
+  "case_id": "s3_safety_goggles",
+  "run": "run2",
+  "outcome": "answered",
+  "kind": "answer",
+  "error": null,
+  "model_requests": 2,
+  "embedding_requests": 0,
+  "at": "2026-12-15T17:57:44+00:00",
+  "frozen_sha256": "5777b13450fbbf29731d1e4e0cb25062182ef39e4573881429c9996608ff3dd0",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "question": "who sells saftey goggles",
+  "answer": "The suppliers that sell safety goggles are Brackenfield Protection, Stonewick Safeguard, and Ironvale Safety.\n\nSources: Brackenfield Protection, Stonewick Safeguard, Ironvale Safety; supplier graph",
+  "sources_line": "Brackenfield Protection, Stonewick Safeguard, Ironvale Safety; supplier graph",
+  "tool_calls": [
+    {
+      "name": "find_suppliers",
+      "args": {
+        "product_keyword": "safety goggles"
+      },
+      "result": {
+        "currency": "INR",
+        "price_basis": "list price (no quantity given)",
+        "total_matches": 3,
+        "truncated": false,
+        "matching_suppliers": [
+          "Brackenfield Protection",
+          "Stonewick Safeguard",
+          "Ironvale Safety"
+        ],
+        "suppliers": [
+          {
+            "supplier": "Brackenfield Protection",
+            "rating": 2.8,
+            "sku": "SAF-016",
+            "product": "Safety Goggles",
+            "category": "Safety Gear",
+            "list_price": 90.63,
+            "price_tiers": [
+              {
+                "min_qty": 1000,
+                "unit_price": 79.75
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 72.5
+              }
+            ],
+            "unit_price": 90.63,
+            "min_order_qty": 200
+          },
+          {
+            "supplier": "Stonewick Safeguard",
+            "rating": 4.5,
+            "sku": "SAF-011",
+            "product": "Safety Goggles",
+            "category": "Safety Gear",
+            "list_price": 91.27,
+            "price_tiers": [
+              {
+                "min_qty": 100,
+                "unit_price": 86.71
+              },
+              {
+                "min_qty": 1000,
+                "unit_price": 80.32
+              }
+            ],
+            "unit_price": 91.27,
+            "min_order_qty": 50
+          },
+          {
+            "supplier": "Ironvale Safety",
+            "rating": 4.7,
+            "sku": "SAF-007",
+            "product": "Safety Goggles",
+            "category": "Safety Gear",
+            "list_price": 96.92,
+            "price_tiers": [
+              {
+                "min_qty": 100,
+                "unit_price": 92.07
+              },
+              {
+                "min_qty": 1000,
+                "unit_price": 85.29
+              }
+            ],
+            "unit_price": 96.92,
+            "min_order_qty": 50
+          }
+        ],
+        "source": "graph: Supplier, Product, Category, City, Certification, PriceTier"
+      }
+    }
+  ],
+  "wall_seconds": 13.82,
+  "throttle_wait_seconds": 7.7,
+  "answer_seconds": 6.12,
+  "invocation": {
+    "invocationId": "e-84a2609f-e4bb-4333-abee-f518926367cf",
+    "userContent": {
+      "parts": [
+        {
+          "text": "who sells saftey goggles"
+        }
+      ],
+      "role": "user"
+    },
+    "finalResponse": {
+      "parts": [
+        {
+          "text": "The suppliers that sell safety goggles are Brackenfield Protection, Stonewick Safeguard, and Ironvale Safety.\n\nSources: Brackenfield Protection, Stonewick Safeguard, Ironvale Safety; supplier graph",
+          "thoughtSignature": "EqQBCqEBAVjVB3vthzYTCUQPHiPF4_JprRRL6FxG-WBuVCYwl4RgVqdxwswfiKZUno9DPQc4FYeq2NCrF1JYKNqzhYeMaPCeLy38Qywth5cwrLH6YlPfl6P7JMpH3uaGBLLmMW8RhCZj_WZqZD8MxJeEYhfGNjJuQ336_rCwxbyhxiUJJaVjimN4mHNipiWfCbwoqP9stc8Wnki_EiRm8ob0EoItw30="
+        }
+      ],
+      "role": "model"
+    },
+    "intermediateData": {
+      "invocationEvents": [
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "call_12789336572149910175",
+                  "args": {
+                    "product_keyword": "safety goggles"
+                  },
+                  "name": "find_suppliers"
+                },
+                "thoughtSignature": "EqQBCqEBAVjVB3uTf7fbWxjmrvyGVArK7O4aBLu9WKyT1abq2jHkj1GNnE9xeJdJdBE18vaOkejh5zgwntYyNqUWfN_Gfbk9sKWDM2KhHS_iVRVwESTvtA4FEOMSMT03Vr4B54WmKEawSngZwsIZu8IoAD788PGQTJbdk_v8aHVctM6eDXeSkn3vp2IK3jHSvoBlAF-c61nEUWCnvLTKHx7OKbosXdI="
+              }
+            ],
+            "role": "model"
+          },
+          "usageMetadata": {
+            "candidatesTokenCount": 19,
+            "promptTokenCount": 3110,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 3110
+              }
+            ],
+            "totalTokenCount": 3129,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        },
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionResponse": {
+                  "id": "call_12789336572149910175",
+                  "name": "find_suppliers",
+                  "response": {
+                    "currency": "INR",
+                    "price_basis": "list price (no quantity given)",
+                    "total_matches": 3,
+                    "truncated": false,
+                    "matching_suppliers": [
+                      "Brackenfield Protection",
+                      "Stonewick Safeguard",
+                      "Ironvale Safety"
+                    ],
+                    "suppliers": [
+                      {
+                        "supplier": "Brackenfield Protection",
+                        "rating": 2.8,
+                        "sku": "SAF-016",
+                        "product": "Safety Goggles",
+                        "category": "Safety Gear",
+                        "list_price": 90.63,
+                        "price_tiers": [
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 79.75
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 72.5
+                          }
+                        ],
+                        "unit_price": 90.63,
+                        "min_order_qty": 200
+                      },
+                      {
+                        "supplier": "Stonewick Safeguard",
+                        "rating": 4.5,
+                        "sku": "SAF-011",
+                        "product": "Safety Goggles",
+                        "category": "Safety Gear",
+                        "list_price": 91.27,
+                        "price_tiers": [
+                          {
+                            "min_qty": 100,
+                            "unit_price": 86.71
+                          },
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 80.32
+                          }
+                        ],
+                        "unit_price": 91.27,
+                        "min_order_qty": 50
+                      },
+                      {
+                        "supplier": "Ironvale Safety",
+                        "rating": 4.7,
+                        "sku": "SAF-007",
+                        "product": "Safety Goggles",
+                        "category": "Safety Gear",
+                        "list_price": 96.92,
+                        "price_tiers": [
+                          {
+                            "min_qty": 100,
+                            "unit_price": 92.07
+                          },
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 85.29
+                          }
+                        ],
+                        "unit_price": 96.92,
+                        "min_order_qty": 50
+                      }
+                    ],
+                    "source": "graph: Supplier, Product, Category, City, Certification, PriceTier"
+                  }
+                }
+              }
+            ],
+            "role": "user"
+          }
+        },
+        {
+          "author": "procurement_agent",
+          "usageMetadata": {
+            "candidatesTokenCount": 41,
+            "promptTokenCount": 3550,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 3550
+              }
+            ],
+            "totalTokenCount": 3591,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "creationTimestamp": 1797357464.5370426
+  }
+}

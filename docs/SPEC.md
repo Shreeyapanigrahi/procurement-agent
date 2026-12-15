@@ -195,6 +195,24 @@ mean head office (Q1) or delivery city (Q2). So:
   "cheapest"). The result also has `total_matches`, `truncated` and `matching_suppliers`
   (all distinct suppliers, not cut at 10 rows).
 
+**Changes after evaluation run 1 (Step 8, 2026-12-15, agreed with the user).** Run 1 showed
+two questions failing because a keyword was worded differently from the product name, and
+the empty-result message told the model to give up. So:
+
+- `product_keyword` is split into words; every word must appear in the product name, in
+  any order ("5-ply box" finds "Corrugated Box 5-Ply"). Still a case-insensitive "contains"
+  match per word, still one parameterised query.
+- An empty result now says which of three cases applies: (1) a filter value does not exist
+  (named, with the valid values, as before); (2) the keyword words match no product at all:
+  the result lists `valid_categories` and allows ONE retry with `category`, only if the
+  user's words clearly mean a category; (3) matching products exist but the other filters
+  exclude them: the answer is "not found" and no filter may be dropped. Case 2 and 3 are
+  told apart by one extra read-only query (`COUNT_PRODUCTS_FOR_KEYWORD`), run only when the
+  result is empty.
+- Agent instruction (6.1, rules 3 and 4): sources go on ONE "Sources:" line, and an answer
+  about information the tools do not have must contain "not found" and end with
+  "Sources: none", even if a tool was called to check.
+
 ### 6.1 Agent behaviour (system instruction)
 
 1. Answer only from tool results, never from general knowledge.

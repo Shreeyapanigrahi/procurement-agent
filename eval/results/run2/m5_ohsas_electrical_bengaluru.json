@@ -1,0 +1,412 @@
+{
+  "case_id": "m5_ohsas_electrical_bengaluru",
+  "run": "run2",
+  "outcome": "answered",
+  "kind": "answer",
+  "error": null,
+  "model_requests": 2,
+  "embedding_requests": 0,
+  "at": "2026-12-15T17:59:19+00:00",
+  "frozen_sha256": "5777b13450fbbf29731d1e4e0cb25062182ef39e4573881429c9996608ff3dd0",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "question": "Which OHSAS 18001 certified suppliers sell electrical products and deliver to Bengaluru within 2 days?",
+  "answer": "The suppliers that are OHSAS 18001 certified, sell electrical products, and deliver to Bengaluru within 2 days are:\n- Ampersand Wireworks\n- Kilnbrook Power\n\nSources: Ampersand Wireworks, Kilnbrook Power and graph: Supplier, Product, Category, City, Certification, PriceTier",
+  "sources_line": "Ampersand Wireworks, Kilnbrook Power and graph: Supplier, Product, Category, City, Certification, PriceTier",
+  "tool_calls": [
+    {
+      "name": "find_suppliers",
+      "args": {
+        "category": "Electrical",
+        "delivers_to_city": "Bengaluru",
+        "max_lead_days": 2,
+        "certification": "OHSAS 18001"
+      },
+      "result": {
+        "currency": "INR",
+        "price_basis": "list price (no quantity given)",
+        "total_matches": 6,
+        "truncated": false,
+        "matching_suppliers": [
+          "Ampersand Wireworks",
+          "Kilnbrook Power"
+        ],
+        "suppliers": [
+          {
+            "supplier": "Ampersand Wireworks",
+            "rating": 4.8,
+            "sku": "ELE-010",
+            "product": "Cable Tie Pack 100 pcs",
+            "category": "Electrical",
+            "list_price": 46.8,
+            "price_tiers": [
+              {
+                "min_qty": 1000,
+                "unit_price": 41.18
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 37.44
+              }
+            ],
+            "unit_price": 46.8,
+            "min_order_qty": 200,
+            "lead_days": 1
+          },
+          {
+            "supplier": "Ampersand Wireworks",
+            "rating": 4.8,
+            "sku": "ELE-008",
+            "product": "MCB 32 A Single Pole",
+            "category": "Electrical",
+            "list_price": 207.91,
+            "price_tiers": [
+              {
+                "min_qty": 1000,
+                "unit_price": 182.96
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 166.33
+              }
+            ],
+            "unit_price": 207.91,
+            "min_order_qty": 200,
+            "lead_days": 1
+          },
+          {
+            "supplier": "Kilnbrook Power",
+            "rating": 4.1,
+            "sku": "ELE-012",
+            "product": "MCB 32 A Single Pole",
+            "category": "Electrical",
+            "list_price": 217.02,
+            "price_tiers": [
+              {
+                "min_qty": 100,
+                "unit_price": 206.17
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 173.62
+              }
+            ],
+            "unit_price": 217.02,
+            "min_order_qty": 100,
+            "lead_days": 2
+          },
+          {
+            "supplier": "Kilnbrook Power",
+            "rating": 4.1,
+            "sku": "ELE-011",
+            "product": "LED Batten 20 W",
+            "category": "Electrical",
+            "list_price": 283.65,
+            "price_tiers": [
+              {
+                "min_qty": 100,
+                "unit_price": 269.47
+              },
+              {
+                "min_qty": 1000,
+                "unit_price": 249.61
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 226.92
+              }
+            ],
+            "unit_price": 283.65,
+            "min_order_qty": 100,
+            "lead_days": 2
+          },
+          {
+            "supplier": "Ampersand Wireworks",
+            "rating": 4.8,
+            "sku": "ELE-009",
+            "product": "Copper Wire 1.5 sq mm 90 m Coil",
+            "category": "Electrical",
+            "list_price": 1407.19,
+            "price_tiers": [
+              {
+                "min_qty": 1000,
+                "unit_price": 1238.33
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 1125.75
+              }
+            ],
+            "unit_price": 1407.19,
+            "min_order_qty": 200,
+            "lead_days": 1
+          },
+          {
+            "supplier": "Kilnbrook Power",
+            "rating": 4.1,
+            "sku": "ELE-013",
+            "product": "Ceiling Fan 1200 mm",
+            "category": "Electrical",
+            "list_price": 1846.52,
+            "price_tiers": [
+              {
+                "min_qty": 100,
+                "unit_price": 1754.19
+              },
+              {
+                "min_qty": 1000,
+                "unit_price": 1624.94
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 1477.22
+              }
+            ],
+            "unit_price": 1846.52,
+            "min_order_qty": 100,
+            "lead_days": 2
+          }
+        ],
+        "source": "graph: Supplier, Product, Category, City, Certification, PriceTier"
+      }
+    }
+  ],
+  "wall_seconds": 10.13,
+  "throttle_wait_seconds": 7.1,
+  "answer_seconds": 3.03,
+  "invocation": {
+    "invocationId": "e-f5de0bd5-29e9-42f6-beca-324d7cd9fe04",
+    "userContent": {
+      "parts": [
+        {
+          "text": "Which OHSAS 18001 certified suppliers sell electrical products and deliver to Bengaluru within 2 days?"
+        }
+      ],
+      "role": "user"
+    },
+    "finalResponse": {
+      "parts": [
+        {
+          "text": "The suppliers that are OHSAS 18001 certified, sell electrical products, and deliver to Bengaluru within 2 days are:\n- Ampersand Wireworks\n- Kilnbrook Power\n\nSources: Ampersand Wireworks, Kilnbrook Power and graph: Supplier, Product, Category, City, Certification, PriceTier",
+          "thoughtSignature": "EqQBCqEBAVjVB3soMmjYL-AZ1CcnY8GDjmyfLTMAEzPoZxPtlS8bMn3TR9ZlqSB0u44RBkI-prnR9w8QvVE823bMFtVwqXYF4yUyDKV42CXN7kPQerZIi-uXEnZX34q0r8hckg4cDtOXmpJ1TBNTRhr86oyZZfb--bTpQ_kd_gAMkKSr9HaE7wPEwNKzFF-Og8okEzoItzCXvBaDHcLOhvl66kzmza4="
+        }
+      ],
+      "role": "model"
+    },
+    "intermediateData": {
+      "invocationEvents": [
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "call_5199948763122877747",
+                  "args": {
+                    "category": "Electrical",
+                    "delivers_to_city": "Bengaluru",
+                    "max_lead_days": 2,
+                    "certification": "OHSAS 18001"
+                  },
+                  "name": "find_suppliers"
+                },
+                "thoughtSignature": "EqQBCqEBAVjVB3uZeKQDTwe3Og7iEyJbJvy7cpvsgVbWL-iTHVUURFYX4MjMtYmHh8Sr66DvFGDypD0iy6j0QoOl39-Hs7zGoRvTFI_MWulT1x2Chj2MFAHA9ySN83nqzI_o0Qt661cqn0VyU9ZYnQ08MlkTGf2mzsgFzAUAltJli05iEdxGaPgLPTAjG2F_Qvy9SgP7oRZWdqsIwfl0oNqp6coS5EM="
+              }
+            ],
+            "role": "model"
+          },
+          "usageMetadata": {
+            "candidatesTokenCount": 49,
+            "promptTokenCount": 3129,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 3129
+              }
+            ],
+            "totalTokenCount": 3178,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        },
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionResponse": {
+                  "id": "call_5199948763122877747",
+                  "name": "find_suppliers",
+                  "response": {
+                    "currency": "INR",
+                    "price_basis": "list price (no quantity given)",
+                    "total_matches": 6,
+                    "truncated": false,
+                    "matching_suppliers": [
+                      "Ampersand Wireworks",
+                      "Kilnbrook Power"
+                    ],
+                    "suppliers": [
+                      {
+                        "supplier": "Ampersand Wireworks",
+                        "rating": 4.8,
+                        "sku": "ELE-010",
+                        "product": "Cable Tie Pack 100 pcs",
+                        "category": "Electrical",
+                        "list_price": 46.8,
+                        "price_tiers": [
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 41.18
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 37.44
+                          }
+                        ],
+                        "unit_price": 46.8,
+                        "min_order_qty": 200,
+                        "lead_days": 1
+                      },
+                      {
+                        "supplier": "Ampersand Wireworks",
+                        "rating": 4.8,
+                        "sku": "ELE-008",
+                        "product": "MCB 32 A Single Pole",
+                        "category": "Electrical",
+                        "list_price": 207.91,
+                        "price_tiers": [
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 182.96
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 166.33
+                          }
+                        ],
+                        "unit_price": 207.91,
+                        "min_order_qty": 200,
+                        "lead_days": 1
+                      },
+                      {
+                        "supplier": "Kilnbrook Power",
+                        "rating": 4.1,
+                        "sku": "ELE-012",
+                        "product": "MCB 32 A Single Pole",
+                        "category": "Electrical",
+                        "list_price": 217.02,
+                        "price_tiers": [
+                          {
+                            "min_qty": 100,
+                            "unit_price": 206.17
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 173.62
+                          }
+                        ],
+                        "unit_price": 217.02,
+                        "min_order_qty": 100,
+                        "lead_days": 2
+                      },
+                      {
+                        "supplier": "Kilnbrook Power",
+                        "rating": 4.1,
+                        "sku": "ELE-011",
+                        "product": "LED Batten 20 W",
+                        "category": "Electrical",
+                        "list_price": 283.65,
+                        "price_tiers": [
+                          {
+                            "min_qty": 100,
+                            "unit_price": 269.47
+                          },
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 249.61
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 226.92
+                          }
+                        ],
+                        "unit_price": 283.65,
+                        "min_order_qty": 100,
+                        "lead_days": 2
+                      },
+                      {
+                        "supplier": "Ampersand Wireworks",
+                        "rating": 4.8,
+                        "sku": "ELE-009",
+                        "product": "Copper Wire 1.5 sq mm 90 m Coil",
+                        "category": "Electrical",
+                        "list_price": 1407.19,
+                        "price_tiers": [
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 1238.33
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 1125.75
+                          }
+                        ],
+                        "unit_price": 1407.19,
+                        "min_order_qty": 200,
+                        "lead_days": 1
+                      },
+                      {
+                        "supplier": "Kilnbrook Power",
+                        "rating": 4.1,
+                        "sku": "ELE-013",
+                        "product": "Ceiling Fan 1200 mm",
+                        "category": "Electrical",
+                        "list_price": 1846.52,
+                        "price_tiers": [
+                          {
+                            "min_qty": 100,
+                            "unit_price": 1754.19
+                          },
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 1624.94
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 1477.22
+                          }
+                        ],
+                        "unit_price": 1846.52,
+                        "min_order_qty": 100,
+                        "lead_days": 2
+                      }
+                    ],
+                    "source": "graph: Supplier, Product, Category, City, Certification, PriceTier"
+                  }
+                }
+              }
+            ],
+            "role": "user"
+          }
+        },
+        {
+          "author": "procurement_agent",
+          "usageMetadata": {
+            "candidatesTokenCount": 70,
+            "promptTokenCount": 4067,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 4067
+              }
+            ],
+            "totalTokenCount": 4137,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "creationTimestamp": 1797357559.625552
+  }
+}

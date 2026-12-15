@@ -20,6 +20,7 @@ from neo4j.exceptions import DriverError, Neo4jError
 
 from procurement_agent import db
 from procurement_agent.queries import (
+    COUNT_PRODUCTS_FOR_KEYWORD,
     FIND_SUPPLIERS,
     GET_PRODUCT_PRICING,
     GET_SUPPLIER_DELIVERY,
@@ -180,9 +181,12 @@ def find_suppliers(
     Args:
         category: Exact category name, for example "Packaging" (case does not matter).
             Eight categories exist. If you pass an unknown one, the error lists the real ones.
-        product_keyword: Text that must appear in the product name (case does not matter).
-            Use a SINGULAR keyword: "corrugated box", not "corrugated boxes".
+        product_keyword: Words that must all appear in the product name, in any order
+            (case does not matter): "5-ply box" finds "Corrugated Box 5-Ply".
+            Use SINGULAR words: "corrugated box", not "corrugated boxes".
             For "which suppliers sell corrugated boxes" use product_keyword="corrugated box".
+            For a whole kind of product (for example "stationery items") use
+            `category` instead.
         located_in_city: City of the supplier's head office, for example "Pune". Use this
             for "suppliers in Pune" / "based in Pune".
         delivers_to_city: City the supplier must deliver to, for example "Chennai". Use this
@@ -206,7 +210,9 @@ def find_suppliers(
         more than 10 rows matched) and `matching_suppliers` (every distinct supplier among
         ALL matches, so use it when the user asks "which suppliers"). To pick "the cheapest", use
         `unit_price` and compare like with like (the same product). If nothing matches,
-        `suppliers` is empty and a `message` explains why. On bad input the dict has `error`.
+        `suppliers` is empty and a `message` explains why and says whether one retry makes
+        sense (for example with a category from `valid_categories`). On bad input the dict
+        has `error`.
     """
     category = _clean(category)
     product_keyword = _clean(product_keyword)
@@ -230,6 +236,7 @@ def find_suppliers(
 
     params = {
         "category": category, "product_keyword": product_keyword,
+        "keyword_words": product_keyword.lower().split() if product_keyword else None,
         "located_in_city": located_in_city, "delivers_to_city": delivers_to_city,
         "max_lead_days": max_lead_days, "certification": certification,
         "max_unit_price": max_unit_price, "quantity": min_qty,
@@ -273,7 +280,19 @@ def find_suppliers(
 
 
 def _empty_find_result(params: dict) -> dict:
-    """Explain an empty find_suppliers result; name filter values that do not exist."""
+    """Explain an empty find_suppliers result so the model knows whether to retry.
+
+    Three cases, checked in this order:
+    1. A filter value does not exist (for example an unknown city): name it and list the
+       valid values.
+    2. The keyword words match no product name at all: list the categories, because the
+       user may have meant a kind of product ("stationery items"). One retry with
+       `category` is allowed only if the user's words clearly mean one of them.
+    3. Matching products exist, but no supplier meets all the other filters together: the
+       honest answer is "not found"; the model must not drop a filter the user asked for.
+    Changed in Step 8 after evaluation run 1, where the old fixed text ("Say the answer was
+    not found") made the model give up after a keyword that was merely worded differently.
+    """
     valid = db.run_query(LIST_FILTER_VALUES)[0]
     checks = [("category", params["category"], valid["categories"]),
               ("located_in_city", params["located_in_city"], valid["cities"]),
@@ -282,12 +301,31 @@ def _empty_find_result(params: dict) -> dict:
     unknown = {name: {"given": value, "valid_values": options}
                for name, value, options in checks
                if value is not None and _match_name(value, options) is None}
-    message = "No supplier matches all of these filters. Say the answer was not found."
+    result: dict = {"suppliers": [], "total_matches": 0, "truncated": False,
+                    "unknown_filter_values": unknown}
     if unknown:
-        message = ("Some filter values do not exist in the data, so nothing matched. "
-                   "Retry with a valid value if the user meant one of them.")
-    return {"suppliers": [], "total_matches": 0, "truncated": False,
-            "message": message, "unknown_filter_values": unknown}
+        result["message"] = ("Some filter values do not exist in the data, so nothing "
+                             "matched. Retry with a valid value if the user meant one of "
+                             "them; otherwise say the answer was not found.")
+        return result
+
+    if params["keyword_words"]:
+        count = db.run_query(COUNT_PRODUCTS_FOR_KEYWORD, {
+            "category": params["category"], "keyword_words": params["keyword_words"]})
+        if count[0]["products"] == 0:
+            result["valid_categories"] = valid["categories"]
+            result["message"] = (
+                f"No product name contains all the words of product_keyword "
+                f"'{params['product_keyword']}'. If the user's words clearly mean one of "
+                "valid_categories (for example 'stationery items' means Stationery), "
+                "retry ONCE with that category and without product_keyword, keeping the "
+                "other filters. Otherwise say the answer was not found.")
+            return result
+
+    result["message"] = ("Matching products exist, but no supplier meets all of these "
+                         "filters together. Say the answer was not found for these "
+                         "requirements; do not drop a filter the user asked for.")
+    return result
 
 
 def get_supplier_profile(supplier_name: str) -> dict:

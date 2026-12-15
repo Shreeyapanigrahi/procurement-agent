@@ -122,6 +122,35 @@ def test_find_suppliers_not_found_explains_unknown_values() -> None:
     bad_city = tools.find_suppliers(category="Packaging", delivers_to_city="Atlantis")
     assert bad_city["suppliers"] == []
     assert "delivers_to_city" in bad_city["unknown_filter_values"]
+    assert "valid_categories" not in bad_city  # case 1: the unknown value is the problem
+
+
+def test_find_suppliers_keyword_words_match_in_any_order() -> None:
+    """Every keyword word must appear in the product name, in any order (Step 8 fix)."""
+    reordered = tools.find_suppliers(product_keyword="5-ply corrugated box")
+    assert {row["product"] for row in reordered["suppliers"]} == {
+        "Corrugated Box 5-Ply 18x14x12 in"}
+    three_ply = tools.find_suppliers(product_keyword="3-ply box", located_in_city="Pune")
+    assert three_ply["matching_suppliers"] == [QUILLFERN, "Brindlemoor Cartons"]
+    # A word that is in no product name still excludes everything (AND, not OR).
+    assert tools.find_suppliers(product_keyword="corrugated drone")["suppliers"] == []
+
+
+def test_find_suppliers_empty_keyword_suggests_a_category() -> None:
+    """Case 2: the keyword matches no product, so the categories come back with a hint."""
+    result = tools.find_suppliers(product_keyword="stationery items")
+    assert result["suppliers"] == []
+    assert "Stationery" in result["valid_categories"]
+    assert "retry ONCE with that category" in result["message"]
+
+
+def test_find_suppliers_empty_because_of_other_filters_says_not_found() -> None:
+    """Case 3: helmets exist, but none reach Mumbai within 1 day: no retry hint."""
+    result = tools.find_suppliers(product_keyword="safety helmet", delivers_to_city="Mumbai",
+                                  max_lead_days=1)
+    assert result["suppliers"] == []
+    assert "valid_categories" not in result
+    assert "not found" in result["message"] and "do not drop a filter" in result["message"]
 
 
 # ------------------------------------------------------------- get_supplier_profile

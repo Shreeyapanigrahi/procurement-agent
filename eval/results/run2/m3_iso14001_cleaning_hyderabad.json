@@ -1,0 +1,184 @@
+{
+  "case_id": "m3_iso14001_cleaning_hyderabad",
+  "run": "run2",
+  "outcome": "answered",
+  "kind": "answer",
+  "error": null,
+  "model_requests": 2,
+  "embedding_requests": 0,
+  "at": "2026-12-15T17:58:59+00:00",
+  "frozen_sha256": "5777b13450fbbf29731d1e4e0cb25062182ef39e4573881429c9996608ff3dd0",
+  "gemini_model": "gemini-3.5-flash-lite",
+  "question": "Which ISO 14001 certified suppliers can deliver cleaning supplies to Hyderabad within 5 days?",
+  "answer": "The ISO 14001 certified supplier that can deliver cleaning supplies to Hyderabad within 5 days is Brindlemoor Cartons.\n\nSources: Brindlemoor Cartons; supplier graph",
+  "sources_line": "Brindlemoor Cartons; supplier graph",
+  "tool_calls": [
+    {
+      "name": "find_suppliers",
+      "args": {
+        "certification": "ISO 14001",
+        "max_lead_days": 5,
+        "category": "Cleaning Supplies",
+        "delivers_to_city": "Hyderabad"
+      },
+      "result": {
+        "currency": "INR",
+        "price_basis": "list price (no quantity given)",
+        "total_matches": 1,
+        "truncated": false,
+        "matching_suppliers": [
+          "Brindlemoor Cartons"
+        ],
+        "suppliers": [
+          {
+            "supplier": "Brindlemoor Cartons",
+            "rating": 4.5,
+            "sku": "CLN-001",
+            "product": "Toilet Cleaner 1 L",
+            "category": "Cleaning Supplies",
+            "list_price": 147.01,
+            "price_tiers": [
+              {
+                "min_qty": 1000,
+                "unit_price": 129.37
+              },
+              {
+                "min_qty": 5000,
+                "unit_price": 117.61
+              }
+            ],
+            "unit_price": 147.01,
+            "min_order_qty": 500,
+            "lead_days": 3
+          }
+        ],
+        "source": "graph: Supplier, Product, Category, City, Certification, PriceTier"
+      }
+    }
+  ],
+  "wall_seconds": 8.64,
+  "throttle_wait_seconds": 3.8,
+  "answer_seconds": 4.84,
+  "invocation": {
+    "invocationId": "e-84ef242d-027b-4c04-953d-0d278e274264",
+    "userContent": {
+      "parts": [
+        {
+          "text": "Which ISO 14001 certified suppliers can deliver cleaning supplies to Hyderabad within 5 days?"
+        }
+      ],
+      "role": "user"
+    },
+    "finalResponse": {
+      "parts": [
+        {
+          "text": "The ISO 14001 certified supplier that can deliver cleaning supplies to Hyderabad within 5 days is Brindlemoor Cartons.\n\nSources: Brindlemoor Cartons; supplier graph",
+          "thoughtSignature": "EqMBCqABAVjVB3uYVC_SqdifoQAe01nBrUDxNLcL7PNtddpyfNjQnNi_9Ok7AUuNXYRlY_depaTjkpkBT1OCT6-V4PJ-ZPC3MziVsQ3_fncgk8XxuZRUyDg4a3HdX6Tfm9UByj9qgzGO9bcenVyh1shxU1HP-4umZCpBOCnwXDDy2d5wNRuCLkw-lfEadH05hPRv03p6kYE3L_Y_1F0MtREkThLmpw=="
+        }
+      ],
+      "role": "model"
+    },
+    "intermediateData": {
+      "invocationEvents": [
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionCall": {
+                  "id": "call_15246701219794244827",
+                  "args": {
+                    "certification": "ISO 14001",
+                    "max_lead_days": 5,
+                    "category": "Cleaning Supplies",
+                    "delivers_to_city": "Hyderabad"
+                  },
+                  "name": "find_suppliers"
+                },
+                "thoughtSignature": "EqMBCqABAVjVB3t7C1chlCTt7vE5K_mu1nrQ9F4LTS_0mA3Yf7Cd9yUekh6Zg8TqikskcGFAvZRp3JKHlFJsbkSjQAkTaY_Crci4AJgExzmREypby93TMxFM5mDiVruwN-d-n_q10Kgr2Qt0P8vKfIhQoHGx4VGkYtMVruOcejjv3QfhpUjKlaBrEhiBAMiguKLRtEzXEMl6t8LpcuG3-MFWLBgTRQ=="
+              }
+            ],
+            "role": "model"
+          },
+          "usageMetadata": {
+            "candidatesTokenCount": 48,
+            "promptTokenCount": 3126,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 3126
+              }
+            ],
+            "totalTokenCount": 3174,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        },
+        {
+          "author": "procurement_agent",
+          "content": {
+            "parts": [
+              {
+                "functionResponse": {
+                  "id": "call_15246701219794244827",
+                  "name": "find_suppliers",
+                  "response": {
+                    "currency": "INR",
+                    "price_basis": "list price (no quantity given)",
+                    "total_matches": 1,
+                    "truncated": false,
+                    "matching_suppliers": [
+                      "Brindlemoor Cartons"
+                    ],
+                    "suppliers": [
+                      {
+                        "supplier": "Brindlemoor Cartons",
+                        "rating": 4.5,
+                        "sku": "CLN-001",
+                        "product": "Toilet Cleaner 1 L",
+                        "category": "Cleaning Supplies",
+                        "list_price": 147.01,
+                        "price_tiers": [
+                          {
+                            "min_qty": 1000,
+                            "unit_price": 129.37
+                          },
+                          {
+                            "min_qty": 5000,
+                            "unit_price": 117.61
+                          }
+                        ],
+                        "unit_price": 147.01,
+                        "min_order_qty": 500,
+                        "lead_days": 3
+                      }
+                    ],
+                    "source": "graph: Supplier, Product, Category, City, Certification, PriceTier"
+                  }
+                }
+              }
+            ],
+            "role": "user"
+          }
+        },
+        {
+          "author": "procurement_agent",
+          "usageMetadata": {
+            "candidatesTokenCount": 39,
+            "promptTokenCount": 3372,
+            "promptTokensDetails": [
+              {
+                "modality": "TEXT",
+                "tokenCount": 3372
+              }
+            ],
+            "totalTokenCount": 3411,
+            "serviceTier": "standard"
+          },
+          "modelVersion": "gemini-3.5-flash-lite"
+        }
+      ]
+    },
+    "creationTimestamp": 1797357539.7473612
+  }
+}
