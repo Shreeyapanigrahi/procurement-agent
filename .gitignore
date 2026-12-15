@@ -22,5 +22,8 @@ data/output/
 .ruff_cache/
 .mypy_cache/
 
+# Google ADK local state (adk web chat sessions in session.db, artifacts/), per agent folder
+.adk/
+
 # Local Claude Code settings (machine-specific)
 .claude/settings.local.json
