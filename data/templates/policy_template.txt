@@ -1,0 +1,19 @@
+{name} - Supplier Policy Document (sample data, not a real company)
+
+About {name}
+{about}
+
+Payment terms
+{payment}
+
+Returns
+{returns}
+
+Warranty
+{warranty}
+
+Minimum order
+{minimum_order}
+
+Delivery lead time
+{delivery}

@@ -1,6 +1,6 @@
 # Progress log
 
-**Current step:** 2 (sample data generator)
+**Current step:** 3 (load the knowledge graph)
 
 Claude updates this file at the end of each step. Status: Not started, In progress, Done.
 
@@ -8,7 +8,7 @@ Claude updates this file at the end of each step. Status: Not started, In progre
 | --- | --- | --- | --- | --- |
 | 0 Setup | Done | 2026-12-15 | Project folder is its own git repo (branch `main`, remote `origin` = public GitHub repo `procurement-agent`, first commit pushed). `.venv` (Python 3.13.12). `.gitignore` and `.env.example` (6 variable names). Free Gemini API key (no billing), Neo4j AuraDB Free instance `procurement-agent` (Running), Streamlit Community Cloud account linked to GitHub. `.env` filled by the user and git-ignored. | Connections not tested from code yet (Step 1: `scripts/check_connections.py`). Model names and limits below not verified by Claude. The stray empty repo at `D:\` was renamed to `D:\.git-backup-unused` (not deleted). Aura Free pauses after about 3 days unused. |
 | 1 Skeleton | Done | 2026-12-15 | Folder structure from SPEC section 10 with empty placeholders. `requirements.txt` pinned to the versions pip installed in `.venv` (google-adk 2.16.1, google-genai 3.9.0, neo4j 6.4.1, python-dotenv 1.2.4, streamlit 1.68.0, pytest 9.2.0). `procurement_agent/db.py` (Neo4j driver, `run_query`, `embed_text`/`embed_texts`, env-only config). `scripts/check_connections.py` passes: Neo4j query returns `node_count: 0` (empty graph), Gemini embedding length is 3072 (matches the dimension in the notes below). | `google-genai` is pinned although the prompt lists five packages, because `db.py` imports it directly. Embedding free-tier limit per text vs per request still not verified. Used 2 Gemini embedding requests in total (the second was an accidental re-run). |
-| 2 Data | Not started | | | |
+| 2 Data | Done | 2026-12-15 | `data/generate.py` (seed 42, no API calls) writes 9 CSVs, `policy_facts.csv` (answer key for Step 8, not loaded into the graph) and 30 policy documents to `data/output/` (git-ignored), using `data/templates/policy_template.txt`. Counts match SPEC 5.1: 30 suppliers, 120 products (4 per supplier), 8 categories, 6 cities, 5 certifications, 266 price tiers (2 or 3 per product), 30 documents. All names are fictional; `README.md` has the "sample data, not real companies" note. `data/summarize_data.py` prints counts, the records for demo questions 1 to 6, a check that documents match the data, and an evaluation-support check (see notes). Demo answers: Q1 Quillfern Packaging and Brindlemoor Cartons (Pune); Q2 Quillfern, Sundarwick Pack Co, Oakhollis Containers; Q3 cheapest is Quillfern (Net 45, 14-day returns); Q4 5,000 boxes INR 74,800 against INR 93,500 at list price (saving INR 18,700); Q5 delivers to Chennai in 4 days; Q6 no drone data. Minimum order uses 50, 100, 200 and 500 across suppliers (Quillfern 100). Both scripts were run twice: identical output and identical hashes of all 39 files. | Evaluation-support check works on question types; the 25 real questions come in Step 8. Real chunk count is known only after Step 4's splitter exists (about 70 if packed at 500 characters). See the Step 5 note below. |
 | 3 Graph | Not started | | | |
 | 4 Vectors | Not started | | | |
 | 5 Tools | Not started | | | |
@@ -21,6 +21,18 @@ Claude updates this file at the end of each step. Status: Not started, In progre
 ## Notes and decisions
 
 - Agent's runtime model: Gemini free tier (Claude Code is the build assistant only).
+
+### Note for Step 5: `find_suppliers` must match product names too
+
+SPEC section 6 gives `find_suppliers` a `category` input, but demo question 1 asks for
+"corrugated boxes", which is a product name inside the Packaging category (there are 8
+categories; "Corrugated Box" is not one of them). `find_suppliers` must also match product
+names inside a category (for example a name-contains match on `Product.name`), or the model
+cannot answer Q1 and Q2 from the data. Decide the exact input (an extra optional
+`product_name` argument, or matching the `category` text against both) at the start of
+Step 5, and document it in the tool docstring. SPEC is not changed yet.
+Also useful to know: each supplier sells 3 products in its main category plus 1 from
+another category, so a few non-packaging suppliers also sell a packaging product.
 
 ### Models and free-tier limits
 
@@ -36,9 +48,10 @@ call fails or the numbers look different later.
 ### Rate-limit plan (agreed 2026-12-15)
 
 Data loading (Steps 3 and 4):
-- Estimate: 30 policy documents at about 500 characters per chunk is roughly 100 to 150
-  chunks. Replace with the real count after Step 2.
-- Send about 20 chunks per embedding request (about 8 requests), pause 3 s between
+- Estimate (updated after Step 2): the 30 policy documents total 34,826 characters, so
+  about 70 chunks at 500 characters (the earlier estimate of 100 to 150 was too high). The
+  real count depends on how Step 4 splits the text; tell the user the real number first.
+- Send about 20 chunks per embedding request (about 4 requests), pause 3 s between
   batches, keep under 15K tokens per minute.
 - Cache embeddings on disk in `data/output/` (git-ignored), keyed by a hash of chunk text
   plus model name, so a re-run costs 0 calls.
