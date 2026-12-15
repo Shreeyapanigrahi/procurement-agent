@@ -179,11 +179,17 @@ the UI's `extract_sources` only reads the text on the same line as "Sources:".
 - The app limits each browser session to 10 questions and checks the database before
   calling Gemini.
 
-## 9. "How much of this did you build yourself?"
+## 9. My role ("How much of this did you build yourself?")
 
-Answer in your own words, truthfully. What the project log supports: the code was written
-with Claude Code as an AI coding assistant, step by step against a written specification.
-Each step had a plan agreed before any change, and every decision, request count and open
-issue is logged in `docs/PROGRESS.md`. You ran the live checks yourself (the six demo
-questions in `adk web` and on the live link), set up the accounts and secrets, and
-deployed the app.
+> "I set the goals and constraints (free tiers only, deployed on a public link, no real
+> data), chose the architecture (a knowledge graph plus graph-filtered document search) and
+> approved the evaluation design (an answer key computed independently from the data, no
+> AI judge). I directed the build step by step with Claude Code as my coding assistant. It
+> wrote most of the code; I reviewed every plan before a step started and every report
+> after it. I ran the demo questions myself in `adk web` and on the live app. The loader's
+> own count check caught the missing LOCATED_IN relationships, and I required a fix plus a
+> guard before moving on. When one evaluation target stayed unmet (grounding on
+> unanswerable questions, 2 of 3), I kept it in the report instead of hiding it."
+
+Be ready for the follow-up "explain this file": every decision and its reason is logged in
+`docs/PROGRESS.md`.

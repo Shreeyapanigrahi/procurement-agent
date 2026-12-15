@@ -290,8 +290,15 @@ tests/               pytest tests (offline suites + database tests)
 docs/                SPEC.md, PROGRESS.md, PROMPTS.md, demo-script.md, interview-notes.md
 ```
 
-## How it was built
+## How this was built
 
-Built step by step against a written specification ([`docs/SPEC.md`](docs/SPEC.md)), with
-Claude Code as the AI coding assistant. Every step, decision, request count and open issue
-is logged in [`docs/PROGRESS.md`](docs/PROGRESS.md). The agent itself runs on Gemini.
+I set the goals and constraints (free tiers only, deployed on a public link, no real data),
+chose the architecture (a knowledge graph plus graph-filtered document search) and
+approved the evaluation design (an answer key computed independently from the data, no AI
+judge). I directed the build step by step with Claude Code as my coding assistant. It wrote
+most of the code; I reviewed every plan before a step started and every report after it.
+I ran the demo questions myself in `adk web` and on the live app. The loader's own count
+check caught the missing `LOCATED_IN` relationships, and I required a fix plus a guard
+before moving on. When one evaluation target stayed unmet (grounding on unanswerable
+questions, 2 of 3), I kept it in the report instead of hiding it. Decisions and open issues
+are logged in [`docs/PROGRESS.md`](docs/PROGRESS.md).
