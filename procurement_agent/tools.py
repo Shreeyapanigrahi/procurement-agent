@@ -16,6 +16,8 @@ such as 5,000 x 14.96 are not spoiled by floating-point rounding.
 from decimal import ROUND_HALF_UP, Decimal
 from typing import Any, Optional
 
+from neo4j.exceptions import DriverError, Neo4jError
+
 from procurement_agent import db
 from procurement_agent.queries import (
     FIND_SUPPLIERS,
@@ -48,6 +50,11 @@ def _exception_error(exc: Exception) -> dict:
     if "429" in text or "RESOURCE_EXHAUSTED" in text:
         return _error("The Gemini free-tier rate limit was reached. Ask the user to wait "
                       "about 10 seconds and try again.", rate_limited=True)
+    if isinstance(exc, (DriverError, Neo4jError)):
+        # `database_unavailable` lets the chat UI show its own fixed message (for example
+        # when the free Aura instance is paused) without relying on the model's wording.
+        return _error(f"The tool failed ({type(exc).__name__}). Tell the user the data "
+                      "source is temporarily unavailable.", database_unavailable=True)
     return _error(f"The tool failed ({type(exc).__name__}). Tell the user the data source "
                   "is temporarily unavailable.")
 

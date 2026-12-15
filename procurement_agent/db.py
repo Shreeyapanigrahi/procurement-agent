@@ -25,6 +25,9 @@ ENV_VARIABLE_NAMES = (
     "NEO4J_PASSWORD",
 )
 
+DB_RETRY_SECONDS = 4.0
+DB_CONNECT_TIMEOUT_SECONDS = 10.0
+
 _driver: Optional[Driver] = None
 _genai_client: Optional[genai.Client] = None
 
@@ -50,6 +53,11 @@ def get_driver() -> Driver:
         _driver = GraphDatabase.driver(
             get_env("NEO4J_URI"),
             auth=(get_env("NEO4J_USERNAME"), get_env("NEO4J_PASSWORD")),
+            # Fail fast when the database is unreachable (for example a paused Aura Free
+            # instance). The default is to retry for 30 s per query, which leaves a chat
+            # user waiting for minutes.
+            max_transaction_retry_time=DB_RETRY_SECONDS,
+            connection_timeout=DB_CONNECT_TIMEOUT_SECONDS,
         )
     return _driver
 
