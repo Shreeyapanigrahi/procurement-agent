@@ -171,11 +171,29 @@ database queries itself.
 
 | Tool | Inputs | Returns | Source |
 | --- | --- | --- | --- |
-| `find_suppliers` | `category`; optional `city`, `certification`, `max_unit_price`, `min_qty` | Matching suppliers with product, price at that quantity, delivery lead time | Graph |
+| `find_suppliers` | At least one of `category` or `product_keyword`; optional `located_in_city`, `delivers_to_city`, `max_lead_days`, `certification`, `max_unit_price`, `min_qty` (see note below) | Matching suppliers with product, price at that quantity, delivery lead time | Graph |
 | `get_supplier_profile` | `supplier_name` | Products, certifications, cities served, rating | Graph |
 | `search_documents` | `question`; optional `supplier_names` | Top 4 matching chunks with supplier and source | Vector index, filtered by graph links |
 | `calculate_bulk_price` | `sku`, `quantity` | Tier unit price, total, saving against base price | Graph |
 | `draft_purchase_order` | `supplier_name`, `sku`, `quantity`, `delivery_city` | Formatted PO draft marked "DRAFT, not sent" | Graph + calculation |
+
+**Note on `find_suppliers` (changed in Step 5, 2026-12-15, agreed with the user).** The
+original inputs were `category` plus a single `city`. Two problems: demo question 1 asks for
+"corrugated boxes", which is a product name inside the Packaging category, and `city` could
+mean head office (Q1) or delivery city (Q2). So:
+
+- `category` is an exact category name (case-insensitive); `product_keyword` is a separate
+  optional case-insensitive "contains" match on the product name (singular keywords, for
+  example "corrugated box"). At least one of the two is required.
+- `located_in_city` = head-office city; `delivers_to_city` = a city the supplier delivers to.
+- `max_lead_days` (new) needs `delivers_to_city`, because lead time is stored per delivery
+  city; without it the tool returns a clear error.
+- `min_qty` is the quantity the buyer plans to order: rows then show the tier price at that
+  quantity (list price when omitted). It is not a filter on the supplier's minimum order.
+- Results: at most 10 rows, sorted by unit price, then supplier, product and SKU, so repeated
+  runs give identical output. Each row has list price and all tier prices (needed for
+  "cheapest"). The result also has `total_matches`, `truncated` and `matching_suppliers`
+  (all distinct suppliers, not cut at 10 rows).
 
 ### 6.1 Agent behaviour (system instruction)
 
