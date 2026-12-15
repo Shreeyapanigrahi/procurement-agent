@@ -1,13 +1,13 @@
 # Progress log
 
-**Current step:** 1 (project skeleton and connection test)
+**Current step:** 2 (sample data generator)
 
 Claude updates this file at the end of each step. Status: Not started, In progress, Done.
 
 | Step | Status | Date | What was built | Open issues |
 | --- | --- | --- | --- | --- |
 | 0 Setup | Done | 2026-12-15 | Project folder is its own git repo (branch `main`, remote `origin` = public GitHub repo `procurement-agent`, first commit pushed). `.venv` (Python 3.13.12). `.gitignore` and `.env.example` (6 variable names). Free Gemini API key (no billing), Neo4j AuraDB Free instance `procurement-agent` (Running), Streamlit Community Cloud account linked to GitHub. `.env` filled by the user and git-ignored. | Connections not tested from code yet (Step 1: `scripts/check_connections.py`). Model names and limits below not verified by Claude. The stray empty repo at `D:\` was renamed to `D:\.git-backup-unused` (not deleted). Aura Free pauses after about 3 days unused. |
-| 1 Skeleton | Not started | | | |
+| 1 Skeleton | Done | 2026-12-15 | Folder structure from SPEC section 10 with empty placeholders. `requirements.txt` pinned to the versions pip installed in `.venv` (google-adk 2.16.1, google-genai 3.9.0, neo4j 6.4.1, python-dotenv 1.2.4, streamlit 1.68.0, pytest 9.2.0). `procurement_agent/db.py` (Neo4j driver, `run_query`, `embed_text`/`embed_texts`, env-only config). `scripts/check_connections.py` passes: Neo4j query returns `node_count: 0` (empty graph), Gemini embedding length is 3072 (matches the dimension in the notes below). | `google-genai` is pinned although the prompt lists five packages, because `db.py` imports it directly. Embedding free-tier limit per text vs per request still not verified. Used 2 Gemini embedding requests in total (the second was an accidental re-run). |
 | 2 Data | Not started | | | |
 | 3 Graph | Not started | | | |
 | 4 Vectors | Not started | | | |
