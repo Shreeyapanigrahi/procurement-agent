@@ -4,6 +4,7 @@ They build ADK events by hand (the same shape ADK yields) and check what the UI 
 including the friendly messages for a rate limit, a busy model and an unreachable database.
 """
 
+import asyncio
 from typing import Optional
 
 import pytest
@@ -136,6 +137,79 @@ def test_unreachable_neo4j_makes_tools_return_database_unavailable(monkeypatch) 
               _result("a1", "find_suppliers", result),
               _text("anything")]
     assert chat.build_turn(events).kind == chat.KIND_DATABASE_DOWN
+
+
+class _FakeDriver:
+    """Stands in for the Neo4j driver: counts connectivity checks, can be made to fail."""
+
+    def __init__(self, fail: bool = False) -> None:
+        self.fail = fail
+        self.checks = 0
+
+    def verify_connectivity(self) -> None:
+        self.checks += 1
+        if self.fail:
+            raise ServiceUnavailable("Unable to retrieve routing information")
+
+
+def test_database_check_reports_down_and_rechecks_every_time(monkeypatch) -> None:
+    """A failed check returns False and is not remembered, so resuming Aura is noticed."""
+    driver = _FakeDriver(fail=True)
+    monkeypatch.setattr(db, "get_driver", lambda: driver)
+    check = chat.DatabaseCheck()
+    assert check.is_reachable() is False
+    assert check.is_reachable() is False
+    assert driver.checks == 2
+    driver.fail = False  # the instance was resumed
+    assert check.is_reachable() is True
+
+
+def test_database_check_remembers_success_for_a_while(monkeypatch) -> None:
+    """A successful check is reused for DB_CHECK_CACHE_SECONDS, then checked again."""
+    driver = _FakeDriver()
+    clock = [1000.0]
+    monkeypatch.setattr(db, "get_driver", lambda: driver)
+    monkeypatch.setattr(chat.time, "monotonic", lambda: clock[0])
+    check = chat.DatabaseCheck()
+    assert check.is_reachable() and check.is_reachable()
+    assert driver.checks == 1
+    clock[0] += chat.DB_CHECK_CACHE_SECONDS + 1
+    assert check.is_reachable()
+    assert driver.checks == 2
+
+
+def test_database_check_with_missing_settings_is_down_not_a_crash(monkeypatch) -> None:
+    """A missing NEO4J_* variable makes the check fail politely instead of raising."""
+    def missing():
+        raise RuntimeError("Environment variable NEO4J_URI is not set.")
+
+    monkeypatch.setattr(db, "get_driver", missing)
+    assert chat.DatabaseCheck().is_reachable() is False
+
+
+class _RunnerThatHitsTheLimit:
+    """Stands in for ADK's runner: one tool call, then ADK's per-question limit error."""
+
+    def __init__(self) -> None:
+        self.run_config = None
+
+    async def run_async(self, *, user_id, session_id, new_message, run_config):
+        self.run_config = run_config
+        yield _call("a1", "find_suppliers", {"located_in_city": "Pune"})
+        raise chat.LlmCallsLimitExceededError("Max number of llm calls limit of `8` exceeded")
+
+
+def test_question_is_capped_and_limit_gives_friendly_message() -> None:
+    """Every question runs with max_llm_calls = 8; hitting it gives a warning, not a crash,
+    and the panel keeps the tool calls made so far."""
+    backend = object.__new__(chat.AgentBackend)  # skip __init__: no real runner, no thread
+    runner = _RunnerThatHitsTheLimit()
+    backend._runner = runner
+    turn = asyncio.run(backend._ask("s1", "a very long question"))
+    assert runner.run_config.max_llm_calls == chat.MAX_MODEL_CALLS_PER_QUESTION == 8
+    assert turn.kind == chat.KIND_ERROR
+    assert turn.answer == chat.STEP_LIMIT_MESSAGE
+    assert [c.name for c in turn.tool_calls] == ["find_suppliers"]
 
 
 def test_driver_is_created_with_short_retry_time(monkeypatch) -> None:

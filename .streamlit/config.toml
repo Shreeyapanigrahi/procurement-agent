@@ -1,0 +1,8 @@
+# Streamlit settings for the deployed app (Streamlit Community Cloud reads this file from
+# the repo root). No secrets here: secrets go in the app's Secrets field on the Cloud and
+# in .env locally.
+
+[client]
+# Public visitors see a generic message if the page crashes; the full error and stack
+# trace go only to the app logs ("Manage app" on Streamlit Community Cloud).
+showErrorDetails = "none"

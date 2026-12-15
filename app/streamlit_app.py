@@ -144,13 +144,18 @@ question = typed or clicked_example
 if limit_reached:
     st.info(chat.LIMIT_REACHED_MESSAGE)
 elif question:
-    st.session_state.question_count += 1
     st.session_state.messages.append({"role": "user", "text": question})
     with st.chat_message("user"):
         st.markdown(question)
     with st.chat_message("assistant"):
         with st.spinner("Working on it (the free tier keeps a pause between steps)..."):
-            turn = get_backend().ask(st.session_state.session_id, question)
+            # Check the database first: if it is down (for example a paused Aura Free
+            # instance), the question is not sent to Gemini and does not count.
+            if get_backend().database_is_reachable():
+                st.session_state.question_count += 1
+                turn = get_backend().ask(st.session_state.session_id, question)
+            else:
+                turn = chat.Turn(chat.KIND_DATABASE_DOWN, chat.DATABASE_DOWN_MESSAGE)
         show_turn(turn)
     st.session_state.messages.append({"role": "assistant", "turn": turn})
     st.rerun()  # refresh the sidebar counter and the disabled state of the input

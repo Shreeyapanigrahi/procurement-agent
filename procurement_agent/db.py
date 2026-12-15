@@ -1,7 +1,9 @@
 """Connections to Neo4j and the Gemini embedding API.
 
 Everything is configured from environment variables only. Locally they are loaded from
-`.env` by python-dotenv; when deployed they come from Streamlit secrets.
+`.env` by python-dotenv; when deployed they come from Streamlit secrets: at server start,
+Streamlit copies every top-level secret into `os.environ` before the page runs (checked in
+the installed streamlit 1.68.0, `web/bootstrap.py` and `runtime/secrets.py`).
 """
 
 import os
@@ -39,7 +41,8 @@ def get_env(name: str) -> str:
     """
     value = os.environ.get(name, "").strip()
     if not value:
-        raise RuntimeError(f"Environment variable {name} is not set. Add it to your .env file.")
+        raise RuntimeError(f"Environment variable {name} is not set. Add it to .env (local) "
+                           "or to the app's Secrets (Streamlit Community Cloud).")
     return value
 
 

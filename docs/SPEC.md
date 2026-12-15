@@ -326,9 +326,12 @@ to the Neo4j AuraDB Free database and the Gemini API free tier.
 2. Run `generate.py` and `load_graph.py` from the laptop against the Aura instance.
 3. Create a Gemini API key in Google AI Studio; do not link billing.
 4. Push the repo to GitHub, sign in to Streamlit Community Cloud with GitHub, deploy
-   `app/streamlit_app.py`.
+   `app/streamlit_app.py` with Python 3.13 (chosen under "Advanced settings"; it cannot be
+   changed later without deleting and redeploying the app).
 5. Add secrets in the app settings: `GOOGLE_API_KEY`, `GEMINI_MODEL`,
-   `GEMINI_EMBED_MODEL`, `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`.
+   `GEMINI_EMBED_MODEL`, `NEO4J_URI`, `NEO4J_USERNAME`, `NEO4J_PASSWORD`, as top-level
+   TOML lines (`NAME = "value"`, no `[section]` header), so Streamlit turns them into
+   environment variables.
 6. Run the six demo questions on the live link.
 
 **Before any demo:** resume the Aura database if paused, then open the app once so it

@@ -5,6 +5,7 @@ tests check only the page: examples, "How I answered" panel, "New chat", the 10-
 limit and the friendly messages.
 """
 
+import tomllib
 from pathlib import Path
 
 import pytest
@@ -23,9 +24,13 @@ class FakeBackend:
     asked: list[str]
     deleted: list[str]
     counter = 0
+    database_up = True
 
     def __init__(self) -> None:
         pass
+
+    def database_is_reachable(self) -> bool:
+        return FakeBackend.database_up
 
     def new_session(self) -> str:
         FakeBackend.counter += 1
@@ -51,6 +56,7 @@ def app(monkeypatch) -> AppTest:
     """A started page with the fake backend. Clears Streamlit's resource cache first."""
     st.cache_resource.clear()
     FakeBackend.asked, FakeBackend.deleted, FakeBackend.counter = [], [], 0
+    FakeBackend.database_up = True
     FakeBackend.next_turn = _good_turn()
     monkeypatch.setattr(chat, "AgentBackend", FakeBackend)
     return AppTest.from_file(APP_FILE, default_timeout=30).run()
@@ -134,6 +140,29 @@ def test_problems_are_shown_as_a_warning_not_a_crash(app: AppTest, kind: str, te
     _ask(app, "anything")
     assert not app.exception
     assert [w.value for w in app.warning] == [text]
+
+
+def test_database_down_question_is_not_sent_and_not_counted(app: AppTest) -> None:
+    """A paused database: friendly warning, the agent is never asked (0 Gemini requests),
+    and the question does not use up one of the 10."""
+    FakeBackend.database_up = False
+    _ask(app, "Which suppliers in Pune sell corrugated boxes?")
+    assert not app.exception
+    assert FakeBackend.asked == []
+    assert [w.value for w in app.warning] == [chat.DATABASE_DOWN_MESSAGE]
+    assert app.session_state["question_count"] == 0
+
+    FakeBackend.database_up = True  # database resumed: the next question works and counts
+    _ask(app, "Which suppliers in Pune sell corrugated boxes?")
+    assert FakeBackend.asked == ["Which suppliers in Pune sell corrugated boxes?"]
+    assert app.session_state["question_count"] == 1
+
+
+def test_streamlit_config_hides_error_details_from_visitors() -> None:
+    """The repo-root config hides stack traces from public visitors (logs keep them)."""
+    config_file = Path(APP_FILE).parent.parent / ".streamlit" / "config.toml"
+    config = tomllib.loads(config_file.read_text(encoding="utf-8"))
+    assert config["client"]["showErrorDetails"] == "none"
 
 
 def test_limit_of_ten_questions_then_polite_message_and_new_chat_resets(app: AppTest) -> None:
