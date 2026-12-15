@@ -330,9 +330,9 @@ def search_documents(question: str, supplier_names: Optional[list[str]] = None) 
     Quillfern Packaging"). Prefer to pass `supplier_names` (taken from an earlier
     find_suppliers result) so only those suppliers' documents are searched; without it,
     all 30 documents are searched and many suppliers score almost the same, so the result
-    is weak. Each call returns the 4 best chunks overall, so to compare several suppliers
-    call this once per supplier. Each call uses one embedding request of the free
-    Gemini quota, so do not call it needlessly.
+    is weak. To compare several suppliers, call this ONCE with all their names in
+    `supplier_names`. Each call returns the 4 best chunks overall and uses one embedding
+    request of the free Gemini quota, so do not call it needlessly.
 
     Args:
         question: What to look for, in plain words, for example "return policy and
