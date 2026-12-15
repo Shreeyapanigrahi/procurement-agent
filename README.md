@@ -6,6 +6,7 @@ search) and calculation tools, built with Google ADK on the Gemini API free tier
 
 - **Live demo:** https://procurement-agent-app.streamlit.app
 - **Demo video (full walkthrough, about 9 minutes, 9:13):** https://drive.google.com/file/d/1oheyfuAHoa4XbK5HfsC_qsiizIIUbvrW/view?usp=drive_link
+  The first 3 minutes show the main flow; the rest covers the evaluation and the limits.
 - **Code:** https://github.com/Shreeyapanigrahi/procurement-agent
 
 > **Sample data, not real companies.** Every supplier, product, price, rating,

@@ -4,7 +4,8 @@
 https://drive.google.com/file/d/1oheyfuAHoa4XbK5HfsC_qsiizIIUbvrW/view?usp=drive_link
 
 This page is the short 3-minute version, for a quick live demo or a shorter cut. The
-recorded video is the longer 9:13 walkthrough.
+recorded video is the longer 9:13 walkthrough: its first 3 minutes show the main flow, and
+the rest covers the evaluation and the limits.
 
 Structure from `docs/SPEC.md` section 13: problem (30 s), live demo of questions 2 to 5
 (2 min), evaluation results (30 s). Expected answers come from `docs/PROGRESS.md`
