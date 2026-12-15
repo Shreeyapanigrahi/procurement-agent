@@ -9,7 +9,7 @@ compare prices and draft purchase orders. It answers by combining a knowledge gr
 supplier documents and calculation tools. It is fully standalone: it does not depend on
 any TypeScript or web project.
 
-**Purpose:** prove AI competency to the client's AI project managers with a working demo,
+**Purpose:** prove AI competency to AI project managers with a working demo,
 not just trainings. It demonstrates:
 
 - **Knowledge graphs and a semantic layer:** suppliers, products, prices and
@@ -38,7 +38,7 @@ video.
 **Out of scope**
 
 - Real company or client data
-- Any TypeScript or MarketHub project
+- Any other project or codebase
 - Microsoft Copilot Studio (needs a paid license)
 - Login, user accounts, saved chat history
 - Sending emails or placing real orders
